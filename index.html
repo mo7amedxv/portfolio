@@ -81,13 +81,31 @@
           transition: all 0.3s ease;
         }
       }
-
       button,
       .hero-inner a,
       .logo,
       .projects a,
       .about img {
         user-select: none;
+      }
+      #project-preview {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s ease,
+          visibility 0s linear 0.3s;
+      }
+      #project-preview.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transition:
+          opacity 0.3s ease,
+          visibility 0s linear 0s;
+      }
+      @media screen and (max-width: 768px) {
+        .project-link-text.tap-active::after {
+          width: 100%;
+        }
       }
     </style>
 
@@ -109,25 +127,6 @@
         ]
       }
     </script>
-
-    <style>
-      #project-preview {
-        opacity: 0;
-        visibility: hidden;
-        transition:
-          opacity 0.3s ease,
-          visibility 0s linear 0.3s;
-      }
-
-      #project-preview.is-visible {
-        opacity: 1;
-        visibility: visible;
-        transition:
-          opacity 0.3s ease,
-          visibility 0s linear 0s;
-      }
-    </style>
-
     <link rel="stylesheet" href="dist/output.css" />
   </head>
   <body class="bg-surface font-body text-ink">
@@ -338,6 +337,7 @@
                     ></span>
                   </div>
                 </div>
+
                 <img
                   src="images/elkaeron.avif"
                   alt="Preview of the elKaeron website"
@@ -364,16 +364,21 @@
                 <div class="mt-4 flex w-full flex-wrap gap-2">
                   <span
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
-                    >HTML</span
                   >
+                    HTML
+                  </span>
+
                   <span
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
-                    >CSS</span
                   >
+                    CSS
+                  </span>
+
                   <span
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
-                    >JavaScript</span
                   >
+                    JavaScript
+                  </span>
                 </div>
               </div>
 
@@ -382,12 +387,14 @@
                   href="https://mo7amedxv.github.io/elkaeron/"
                   class="group/link flex items-center text-sm transition-transform duration-150 active:scale-95 p-2 -m-2 md:m-0 md:rounded-full md:border md:border-line md:px-4 md:py-3 md:transition-all md:duration-200 md:hover:border-ink md:hover:bg-ink md:hover:text-surface-raised"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span
-                    class="relative after:absolute after:bottom-[-2px] after:left-0 after:h-[1px] after:w-[25%] after:bg-current after:content-[''] after:transition-all after:duration-300 group-hover/link:after:w-full md:after:hidden"
+                    class="relative after:absolute after:bottom-[-2px] after:left-0 after:h-[1px] after:w-[25%] after:bg-current after:content-[''] after:transition-all after:duration-300 group-hover/link:after:w-full md:after:hidden project-link-text"
                   >
                     View Live Project
                   </span>
+
                   <svg
                     class="ml-1 h-5 w-4 transition-transform duration-300 ease-out group-hover/link:translate-x-[1px] group-hover/link:-translate-y-[1px]"
                     viewBox="0 0 24 24"
@@ -432,6 +439,7 @@
                     ></span>
                   </div>
                 </div>
+
                 <img
                   src="images/jadwaly.avif"
                   alt="Preview of the Jadwaly website"
@@ -457,30 +465,37 @@
                 <div class="mt-4 flex w-full flex-wrap gap-2">
                   <span
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
-                    >HTML</span
                   >
+                    HTML
+                  </span>
+
                   <span
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
-                    >CSS</span
                   >
+                    CSS
+                  </span>
+
                   <span
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
-                    >JavaScript</span
                   >
+                    JavaScript
+                  </span>
                 </div>
               </div>
 
               <div class="actions flex items-center gap-5">
                 <a
-                  class="group/link flex items-center text-sm transition-transform duration-150 active:scale-95 p-2 -m-2 md:m-0 md:rounded-full md:border md:border-line md:px-4 md:py-3 md:transition-all md:duration-200 md:hover:border-ink md:hover:bg-ink md:hover:text-surface-raised"
                   href="https://mo7amedxv.github.io/jadwaly-shaima/"
+                  class="group/link flex items-center text-sm transition-transform duration-150 active:scale-95 p-2 -m-2 md:m-0 md:rounded-full md:border md:border-line md:px-4 md:py-3 md:transition-all md:duration-200 md:hover:border-ink md:hover:bg-ink md:hover:text-surface-raised"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span
-                    class="relative after:absolute after:bottom-[-2px] after:left-0 after:h-[1px] after:w-[25%] after:bg-current after:content-[''] after:transition-all after:duration-300 group-hover/link:after:w-full md:after:hidden"
+                    class="relative after:absolute after:bottom-[-2px] after:left-0 after:h-[1px] after:w-[25%] after:bg-current after:content-[''] after:transition-all after:duration-300 group-hover/link:after:w-full md:after:hidden project-link-text"
                   >
                     View Live Project
                   </span>
+
                   <svg
                     class="ml-1 h-5 w-4 transition-transform duration-300 ease-out group-hover/link:translate-x-[1px] group-hover/link:-translate-y-[1px]"
                     viewBox="0 0 24 24"
@@ -516,6 +531,7 @@
               ></span>
             </div>
           </div>
+
           <img
             id="project-preview-img"
             class="block h-auto max-w-full select-none object-cover"

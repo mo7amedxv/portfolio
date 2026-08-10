@@ -177,3 +177,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+document.querySelectorAll(".project-link-text").forEach((el) => {
+  el.addEventListener("touchstart", () => el.classList.add("tap-active"), {
+    passive: true,
+  });
+  el.addEventListener("touchend", () => {
+    setTimeout(() => el.classList.remove("tap-active"), 300);
+  });
+});
