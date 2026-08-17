@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 Mohamed Hatem — Portfolio
+# 🎨 Mohamed Hatem
 
 **Front-End Developer | Alexandria, Egypt**
 
