@@ -179,6 +179,9 @@ html {
 main section {
   scroll-margin-top: 80px;
 }
+header {
+  scroll-margin-top: -80px;
+}
 .container {
   opacity: 0;
   transform: translateY(100px);
