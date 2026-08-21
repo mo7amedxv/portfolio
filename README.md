@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 Mohamed Hatem — Portfolio
+# 🎨 Mohamed Hatem
 
 **Front-End Developer | Alexandria, Egypt**
 
@@ -18,7 +18,7 @@
 
 ## 📖 About
 
-This is the personal portfolio website of **Mohamed Hatem**, a freelance front-end developer based in Alexandria, Egypt. The site showcases selected projects, core skills, and a way to get in touch — built with clean, responsive, and accessible **HTML**, **CSS**, **Tailwind CSS**, and **JavaScript**.
+This is the personal portfolio website of **Mohamed Hatem**, a freelance front-end developer based in Alexandria, Egypt. The site showcases selected projects, core skills, and a way to get in touch built with clean, responsive, and accessible **HTML**, **CSS**, **Tailwind CSS**, and **JavaScript**.
 
 ## ✨ Features
 
