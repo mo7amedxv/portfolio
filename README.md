@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 Mohamed Hatem
+# Mohamed Hatem
 
 **Front-End Developer | Alexandria, Egypt**
 
@@ -16,11 +16,11 @@
 
 ---
 
-## 📖 About
+## About
 
 This is the personal portfolio website of **Mohamed Hatem**, a freelance front-end developer based in Alexandria, Egypt. The site showcases selected projects, core skills, and a way to get in touch built with clean, responsive, and accessible **HTML**, **CSS**, **Tailwind CSS**, and **JavaScript**.
 
-## ✨ Features
+## Features
 
 - Responsive, mobile-first, single-page layout
 - Smooth in-page navigation (Home · Projects · About · Skills · Contact)
@@ -30,11 +30,11 @@ This is the personal portfolio website of **Mohamed Hatem**, a freelance front-e
 - SEO-ready metadata (Open Graph, Twitter Card, canonical URL)
 - Minimal dark theme
 
-## 🖥️ Live Demo
+## Live Demo
 
-👉 **https://mo7amedxv.github.io/portfolio/**
+ **https://mo7amedxv.github.io/portfolio/**
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer           | Technology                               |
 | --------------- | ---------------------------------------- |
@@ -44,7 +44,7 @@ This is the personal portfolio website of **Mohamed Hatem**, a freelance front-e
 | Hosting         | GitHub Pages                             |
 | Version Control | Git & GitHub                             |
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 portfolio/
@@ -60,7 +60,7 @@ portfolio/
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ```bash
 git clone https://github.com/mo7amedxv/portfolio.git
@@ -86,19 +86,19 @@ Then open `index.html` in your browser, or serve it locally:
 npx serve .
 ```
 
-## 🌐 Deployment
+## Deployment
 
 Hosted on **GitHub Pages**, deployed straight from this repo. Pushes to the main branch go live automatically at:
 `https://mo7amedxv.github.io/portfolio/`
 
-## 🧩 Featured Projects
+## Featured Projects
 
 | Project                          | Stack                   | Link                                                |
 | -------------------------------- | ----------------------- | --------------------------------------------------- |
 | **PcBenchPro — elKaeron**        | HTML · CSS · JavaScript | [Live](https://mo7amedxv.github.io/elkaeron/)       |
 | **Jadwaly — Nursery Management** | HTML · CSS · JavaScript | [Live](https://mo7amedxv.github.io/jadwaly-shaima/) |
 
-## 📬 Contact
+## Contact
 
 - **Email:** contact.mohamedhatem@gmail.com
 - **Phone:** [+20 122 112 1083](tel:+201221121083)
@@ -106,7 +106,7 @@ Hosted on **GitHub Pages**, deployed straight from this repo. Pushes to the main
 - **GitHub:** [@mo7amedxv](https://github.com/mo7amedxv)
 - **LinkedIn:** [Mohamed Hatem](https://www.linkedin.com/in/mohamed-hatem-webdev/)
 
-## 📄 License
+## License
 
 © 2026 Mohamed Hatem. All rights reserved.
 
