@@ -11,7 +11,7 @@ The site is built around a simple idea: **show the work and the reasoning behind
 ## What’s inside
 
 - Responsive, editorial single-page layout with light and dark themes
-- Detailed project sections for elKaeron and Jadwaly, each with an embedded live preview
+- Detailed project sections for elKaeron and Jadwaly, each with real screenshots, live and source links
 - About, working approach, and repository-backed toolkit sections
 - Keyboard-friendly mobile navigation and visible focus states
 - Reduced-motion and forced-colours handling
@@ -29,7 +29,7 @@ The main content remains readable without JavaScript. The navigation and contact
 | Markup | Semantic HTML5 |
 | Styling | CSS and Tailwind CSS v4 via `@tailwindcss/cli` |
 | Behavior | Vanilla JavaScript |
-| Typography | Newsreader, Space Grotesk, JetBrains Mono; all self-hosted |
+| Typography | Newsreader (headings), IBM Plex Sans and Plex Sans Arabic (everything else); all self-hosted |
 | Form | Formspree |
 | Hosting | GitHub Pages |
 | Tests | Node.js built-in test runner |
@@ -84,7 +84,7 @@ The tests check:
 
 - Main landmarks, heading count, and unique IDs
 - Internal anchors, `aria-controls`, and label relationships
-- Image alt text and intrinsic dimensions
+- Image alt text, intrinsic dimensions, every responsive image file, and no embedded pages
 - Referenced local files and font assets
 - Current project live/source URLs
 - Production metadata and structured data
@@ -104,9 +104,8 @@ portfolio/
 ├── dist/output.css            # Compiled/minified CSS served by the site
 ├── fonts/
 │   ├── Newsreader/             # Editorial display face + OFL licence
-│   ├── Space_Grotesk/          # Body and interface face + OFL licence
-│   └── JetBrains_Mono/         # Technical labels + OFL licence
-├── images/                    # Project captures, portrait, and social image
+│   └── IBM_Plex_Sans/          # Body and interface face, plus Arabic + OFL licence
+├── images/                    # projects/ (screenshots), portrait, and social image
 ├── tests/site.test.mjs        # Dependency-free static checks
 ├── package.json
 └── QA.md                      # Browser QA record and remaining limitations
@@ -117,12 +116,12 @@ portfolio/
 Project copy lives directly in `index.html`. When a project changes:
 
 1. Update its description, status, and current limitations.
-2. Check that its live preview (iframe) still loads and still represents the current build.
+2. Retake its screenshots in `images/projects/` if the interface changed (AVIF and WebP, at the widths listed in `srcset`).
 3. Check both live and source links.
 4. Run `npm test` and rebuild the CSS.
 5. Review the page at mobile and desktop widths in both themes.
 
-Keep the distinction between implemented features and planned features intact. A polished preview is not a substitute for an accurate project description.
+Keep the distinction between implemented features and planned features intact. A polished screenshot is not a substitute for an accurate project description.
 
 ## Deployment
 
@@ -140,4 +139,4 @@ The contact form uses the existing Formspree endpoint. If that endpoint changes,
 
 ## Font licences
 
-Newsreader, Space Grotesk, and JetBrains Mono are distributed under the SIL Open Font License. Their licence files are kept beside the font files.
+Newsreader and IBM Plex are distributed under the SIL Open Font License. Their licence files are kept beside the font files.

@@ -55,7 +55,7 @@ test("every image has alt text and intrinsic dimensions", () => {
 });
 
 test("referenced local HTML assets exist", () => {
-  const urls = [...html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)]
+  const urls = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
     .map((match) => match[1])
     .filter((url) => !/^(?:https?:|mailto:|tel:|data:|#)/.test(url));
   urls.forEach((url) => {
@@ -83,20 +83,18 @@ test("project links use the current live sites and repositories", () => {
   assert.ok(!/study[ -]tracker/i.test(html));
 });
 
-test("only the two selected projects have titled, lazy live previews", () => {
+test("both case studies use local screenshots and no embedded pages", () => {
   assert.equal((html.match(/<article class="case-study"/g) || []).length, 2);
-  const frames = html.match(/<iframe\b[\s\S]*?><\/iframe>/g) || [];
-  assert.equal(frames.length, 2);
-  [
-    "https://mo7amedxv.github.io/elkaeron/",
-    "https://mo7amedxv.github.io/jadwaly/",
-  ].forEach((url, index) => {
-    assert.ok(frames[index].includes(`src="${url}"`));
-    assert.match(frames[index], /\btitle="[^"]+"/);
-    assert.match(frames[index], /\bloading="lazy"/);
-  });
-  assert.equal((html.match(/data-preview-activate/g) || []).length, 2);
-  assert.equal((html.match(/data-preview-release/g) || []).length, 2);
+  assert.doesNotMatch(html, /<(?:iframe|embed|object|frame)\b/i);
+  assert.equal((html.match(/<figure class="shot /g) || []).length, 4);
+});
+
+test("every responsive image candidate exists", () => {
+  const candidates = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((match) =>
+    match[1].split(",").map((entry) => entry.trim().split(/\s+/)[0]),
+  );
+  assert.ok(candidates.length >= 16);
+  candidates.forEach((path) => assert.ok(existsSync(resolve(root, path)), `Missing image: ${path}`));
 });
 
 test("metadata and structured data use the production address", () => {

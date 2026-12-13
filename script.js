@@ -113,32 +113,6 @@
     }
   }
 
-  function initLivePreviews() {
-    document.querySelectorAll("[data-live-preview]").forEach((preview) => {
-      const frame = preview.querySelector("[data-project-frame]");
-      const activation = preview.querySelector("[data-preview-activation]");
-      const activate = preview.querySelector("[data-preview-activate]");
-      const release = preview.querySelector("[data-preview-release]");
-      if (!frame || !activation || !activate || !release) return;
-
-      const setActive = (active) => {
-        preview.classList.toggle("is-active", active);
-        activation.hidden = active;
-        release.hidden = !active;
-        frame.tabIndex = active ? 0 : -1;
-
-        if (active) frame.focus({ preventScroll: true });
-        else activate.focus({ preventScroll: true });
-      };
-
-      // Without JavaScript there is no shield, so the iframe remains directly usable.
-      frame.tabIndex = -1;
-      activation.hidden = false;
-      activate.addEventListener("click", () => setActive(true));
-      release.addEventListener("click", () => setActive(false));
-    });
-  }
-
   function initContactForm() {
     const form = document.getElementById("contact-form");
     const status = document.getElementById("form-status");
@@ -174,15 +148,15 @@
         if (!response.ok) throw new Error("The form service rejected the message.");
 
         form.reset();
-        setStatus("Thanks—your message has been sent.");
+        setStatus("Thanks, your message was sent.");
       } catch {
         setStatus(
-          "The form couldn’t send just now. Please use the direct email address instead.",
+          "That didn’t send. Your text is still here, so try again or email contact.mohamedhatem@gmail.com.",
           "error",
         );
       } finally {
         button.disabled = false;
-        label.textContent = "Send the brief";
+        label.textContent = "Send message";
       }
     });
   }
@@ -194,7 +168,6 @@
 
   initTheme();
   initNavigation();
-  initLivePreviews();
   initContactForm();
   initYear();
 })();
