@@ -13,10 +13,6 @@
       const isDark = theme === "dark";
       root.dataset.theme = isDark ? "dark" : "light";
       button.setAttribute("aria-pressed", String(isDark));
-      button.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light theme" : "Switch to dark theme",
-      );
       if (themeColor) {
         themeColor.setAttribute("content", isDark ? "#141714" : "#f3f0e8");
       }
@@ -111,6 +107,9 @@
         { rootMargin: "-24% 0px -64% 0px", threshold: 0 },
       );
       sections.forEach((section) => observer.observe(section));
+      // The hero has no nav link; observing it clears the current state at the top.
+      const hero = document.getElementById("top");
+      if (hero) observer.observe(hero);
     }
   }
 

@@ -11,12 +11,12 @@ The site is built around a simple idea: **show the work and the reasoning behind
 ## What’s inside
 
 - Responsive, editorial single-page layout with light and dark themes
-- Detailed project sections for elKaeron and Jadwaly
+- Detailed project sections for elKaeron and Jadwaly, each with an embedded live preview
 - About, working approach, and repository-backed toolkit sections
 - Keyboard-friendly mobile navigation and visible focus states
 - Reduced-motion and forced-colours handling
 - A Formspree contact form with native HTML validation and an optional JavaScript submission flow
-- Local fonts and optimized AVIF/WebP project images
+- Local fonts and an optimized AVIF/WebP portrait
 - Open Graph metadata, a custom social image, canonical URL, and Person/WebSite structured data
 - Static repository tests for links, assets, semantics, metadata, and form markup
 
@@ -117,12 +117,12 @@ portfolio/
 Project copy lives directly in `index.html`. When a project changes:
 
 1. Update its description, status, and current limitations.
-2. Replace its screenshot with a current capture; provide AVIF and WebP versions at the dimensions declared in the markup.
+2. Check that its live preview (iframe) still loads and still represents the current build.
 3. Check both live and source links.
 4. Run `npm test` and rebuild the CSS.
 5. Review the page at mobile and desktop widths in both themes.
 
-Keep the distinction between implemented features and planned features intact. A polished image is not a substitute for an accurate project description.
+Keep the distinction between implemented features and planned features intact. A polished preview is not a substitute for an accurate project description.
 
 ## Deployment
 

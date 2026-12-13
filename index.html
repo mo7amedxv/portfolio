@@ -37,6 +37,9 @@
     <meta
       name="twitter:image"
       content="https://mo7amedxv.github.io/portfolio/images/og-image.jpg">
+    <meta
+      name="twitter:image:alt"
+      content="Mohamed Hatem — I build for the browser and show my working">
     <meta name="theme-color" content="#f3f0e8">
 
     <link
@@ -47,16 +50,17 @@
     <script>
       (() => {
         document.documentElement.classList.add("js");
+        const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        let saved = null;
         try {
-          const saved = localStorage.getItem("theme");
-          const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-          document.documentElement.dataset.theme =
-            saved === "light" || saved === "dark" ? saved : preferred;
+          saved = localStorage.getItem("theme");
         } catch {
-          document.documentElement.dataset.theme = "light";
+          // Storage can be blocked; fall back to the system preference.
         }
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark" ? saved : preferred;
       })();
     </script>
 
@@ -84,7 +88,7 @@
             "name": "Mohamed Hatem",
             "jobTitle": "Front-end developer",
             "url": "https://mo7amedxv.github.io/portfolio/",
-            "email": "mailto:contact.mohamedhatem@gmail.com",
+            "email": "contact.mohamedhatem@gmail.com",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Alexandria",
@@ -178,7 +182,7 @@
             class="icon-button theme-toggle"
             id="theme-toggle"
             type="button"
-            aria-label="Switch to dark theme"
+            aria-label="Dark theme"
             aria-pressed="false"
           >
             <svg class="icon theme-icon theme-icon--sun" aria-hidden="true">
@@ -586,8 +590,8 @@
                 <span>03</span>
                 <h3>Use less than you think you need.</h3>
                 <p>
-                  Every project here runs on plain HTML, CSS and JavaScript. That
-                  constraint has made the data flow and the trade-offs easier to see.
+                  The projects here are hand-written HTML, CSS and JavaScript, with no front-end
+                  framework. That constraint has made the data flow and the trade-offs easier to see.
                 </p>
               </li>
               <li>
@@ -617,7 +621,7 @@
                 </div>
                 <div>
                   <dt>Project stack</dt>
-                  <dd>Tailwind CSS · Supabase Auth, Postgres &amp; Storage · Git &amp; GitHub · GitHub Pages</dd>
+                  <dd>Tailwind CSS (this site) · Supabase Auth, Postgres &amp; Storage · Git &amp; GitHub · GitHub Pages</dd>
                 </div>
                 <div>
                   <dt>Details I care about</dt>
