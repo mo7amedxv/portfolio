@@ -22,7 +22,13 @@
 
     button.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
-      update(next);
+      // Cross-fade where supported, unless the visitor asked for less motion.
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !calm) {
+        document.startViewTransition(() => update(next));
+      } else {
+        update(next);
+      }
       try {
         localStorage.setItem("theme", next);
       } catch {
@@ -143,6 +149,8 @@
           method: "POST",
           body: new FormData(form),
           headers: { Accept: "application/json" },
+          // Without a limit a stalled network leaves the button disabled.
+          signal: AbortSignal.timeout?.(15000),
         });
 
         if (!response.ok) throw new Error("The form service rejected the message.");
@@ -166,7 +174,81 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
+  // Content is visible by default. An element is animated only at the moment it
+  // scrolls into view, so a script failure can never leave anything hidden.
+  function initReveals() {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
+
+    const full = "inset(-20% -5% -30% -5%)";
+    // One visual language: headings and pictures are unmasked, text settles,
+    // list rows slide a short way in reading order.
+    const moves = {
+      mask: [{ clipPath: "inset(0 0 100% 0)", translate: "0 0.4em" }, { clipPath: full, translate: "0 0" }],
+      across: [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      up: [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      zoom: [{ scale: 1.08 }, { scale: 1 }],
+      settle: [{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }],
+      row: [{ opacity: 0, translate: "-18px 0" }, { opacity: 1, translate: "0 0" }],
+    };
+    // [selector, movement, start delay, step between siblings, duration] in ms
+    const plan = [
+      [".section-index, .case-study__number", "row", 0, 0, 500],
+      [".section-heading h2, .case-study__header h3, .site-footer__note", "mask", 80, 0, 760],
+      [".section-heading > div > p, .case-study__tagline", "settle", 200, 0, 560],
+      [".shot--wide", "across", 0, 0, 900],
+      [".shot--wide img", "zoom", 0, 0, 1100],
+      [".shot--phone", "up", 180, 0, 800],
+      [".portrait", "up", 0, 0, 900],
+      [".portrait img", "zoom", 0, 0, 1100],
+      [".case-study__lead, .about__copy > p", "settle", 0, 60, 600],
+      [".case-study__detail", "settle", 0, 100, 600],
+      [".tech-list li", "settle", 0, 35, 420],
+      [".principles li, .about__facts li, .toolkit dl > div, .contact-direct li", "row", 0, 70, 520],
+      [".toolkit h3, .contact-form .field, .contact-form__bottom", "settle", 0, 60, 560],
+    ];
+    const settings = new Map();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, boundingClientRect, target }) => {
+        // Jumped past during a fast scroll: leave it alone and stop watching.
+        if (!isIntersecting) {
+          if (boundingClientRect.bottom < 0) observer.unobserve(target);
+          return;
+        }
+        observer.unobserve(target);
+        // Already well inside the screen: hiding it now would look like a flicker.
+        if (boundingClientRect.top < window.innerHeight * 0.6) return;
+        settings.get(target).forEach(([move, delay, duration]) => {
+          target.animate(moves[move], {
+            duration,
+            delay,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "backwards",
+          });
+        });
+      });
+    });
+
+    plan.forEach(([selector, move, start, step, duration]) => {
+      document.querySelectorAll(selector).forEach((element) => {
+        if (element.getBoundingClientRect().top < window.innerHeight) return;
+        const index = [...element.parentElement.children].indexOf(element);
+        settings.set(element, [[move, start + Math.min(index * step, 350), duration]]);
+        observer.observe(element);
+      });
+    });
+
+    // Keyboard users never wait for an animation.
+    document.addEventListener("focusin", () => {
+      document.getAnimations().forEach((animation) => {
+        if (animation.effect?.target?.contains(document.activeElement)) animation.finish();
+      });
+    });
+  }
+
   initTheme();
+  initReveals();
   initNavigation();
   initContactForm();
   initYear();

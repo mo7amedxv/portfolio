@@ -249,7 +249,7 @@
             <li>Responsive layouts</li>
             <li>Browser-side JavaScript</li>
             <li>Arabic &amp; right-to-left</li>
-            <li>Honest documentation</li>
+            <li>Clear documentation</li>
           </ul>
         </div>
       </section>
@@ -257,7 +257,7 @@
       <section class="section work" id="work" aria-labelledby="work-title">
         <div class="shell">
           <header class="section-heading">
-            <p class="section-index">01 / Selected work</p>
+            <p class="section-index">Selected work</p>
             <div>
               <h2 id="work-title">Two projects, and the decisions behind them.</h2>
               <p>Both are live and both have public code. The screenshots come from running that code.</p>
@@ -275,7 +275,8 @@
 
             <div class="shots case-study__visual">
               <figure class="shot shot--wide">
-                <picture>
+                <a class="shot__link" href="https://mo7amedxv.github.io/elkaeron/" target="_blank" rel="noopener noreferrer" aria-label="Open elKaeron live site">
+<picture>
                   <source
                     type="image/avif"
                     srcset="images/projects/elkaeron-fit-check-720.avif 720w, images/projects/elkaeron-fit-check-1440.avif 1440w"
@@ -290,6 +291,7 @@
                     loading="lazy"
                     decoding="async">
                 </picture>
+<span class="shot__badge" aria-hidden="true">Open live site</span></a>
                 <figcaption>The fit check, running its built-in “tight graphics card” example.</figcaption>
               </figure>
               <figure class="shot shot--phone">
@@ -351,7 +353,8 @@
 
             <div class="shots case-study__visual">
               <figure class="shot shot--wide">
-                <picture>
+                <a class="shot__link" href="https://mo7amedxv.github.io/jadwaly/" target="_blank" rel="noopener noreferrer" aria-label="Open Jadwaly live site">
+<picture>
                   <source
                     type="image/avif"
                     srcset="images/projects/jadwaly-storefront-720.avif 720w, images/projects/jadwaly-storefront-1440.avif 1440w"
@@ -366,6 +369,7 @@
                     loading="lazy"
                     decoding="async">
                 </picture>
+<span class="shot__badge" aria-hidden="true">Open live site</span></a>
                 <figcaption>The storefront’s home page.</figcaption>
               </figure>
               <figure class="shot shot--phone">
@@ -413,7 +417,7 @@
                 </a>
               </div>
             </div>
-            <p class="case-study__footnote">Customers sign in with a phone number. Supabase expects an email, so the site builds a placeholder address from the number. Still to do: add the database schema and access rules to the repository, and the missing images for the backup product list.</p>
+            <p class="case-study__footnote">Customers sign in with a phone number. Supabase expects an email, so the site builds a placeholder address from the number. Next on the list: add the database schema and access rules to the repository, and the missing images for the backup product list.</p>
           </article>
 
           <div class="repository-note">
@@ -429,7 +433,7 @@
       <section class="section about" id="about" aria-labelledby="about-title">
         <div class="shell">
           <header class="section-heading section-heading--inverse">
-            <p class="section-index">02 / About</p>
+            <p class="section-index">About</p>
             <div>
               <h2 id="about-title">I started with layouts. Then I got curious about the clicks.</h2>
             </div>
@@ -469,8 +473,8 @@
                 parts fit? What happens after someone pays?
               </p>
               <p>
-                Both project repositories are open about what isn’t finished. You can
-                check what works before you ask me to build something.
+                Each project’s repository is public, so you can see how it’s built and what’s
+              still unfinished before we start.
               </p>
               <ul class="about__facts" aria-label="Quick facts">
                 <li><span>Based in</span> Alexandria, Egypt</li>
@@ -485,9 +489,9 @@
       <section class="section approach" id="approach" aria-labelledby="approach-title">
         <div class="shell">
           <header class="section-heading">
-            <p class="section-index">03 / Approach &amp; tools</p>
+            <p class="section-index">Approach and tools</p>
             <div>
-              <h2 id="approach-title">How I work, so far.</h2>
+              <h2 id="approach-title">How I work.</h2>
               <p>Four habits these projects taught me.</p>
             </div>
           </header>
@@ -495,22 +499,18 @@
           <div class="approach__grid">
             <ol class="principles">
               <li>
-                <span aria-hidden="true">01</span>
                 <h3>Start with the job.</h3>
                 <p>Someone buying a course and someone checking a graphics card need very different pages. I work out what they’re trying to finish before I draw anything.</p>
               </li>
               <li>
-                <span aria-hidden="true">02</span>
                 <h3>Show every state.</h3>
                 <p>Empty, invalid, waiting for approval, not built yet. If the page can be in that state, it gets a design.</p>
               </li>
               <li>
-                <span aria-hidden="true">03</span>
                 <h3>Add less.</h3>
                 <p>Neither project uses a JavaScript framework. Without one I had to understand how data moves through the page, and what each shortcut costs.</p>
               </li>
               <li>
-                <span aria-hidden="true">04</span>
                 <h3>Write it down.</h3>
                 <p>A clear commit message, a setup note, a list of what doesn’t work yet. Someone will need it, and often that’s me.</p>
               </li>
@@ -549,7 +549,7 @@
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div class="shell">
           <header class="section-heading section-heading--inverse">
-            <p class="section-index">04 / Contact</p>
+            <p class="section-index">Contact</p>
             <div>
               <h2 id="contact-title">What are you trying to build?</h2>
               <p>Tell me what it is and where you’re stuck. A few lines is plenty.</p>
@@ -660,14 +660,20 @@
 
     <footer class="site-footer">
       <div class="shell site-footer__inner">
-        <p>© <span id="current-year">2026</span> Mohamed Hatem. Built with HTML, Tailwind CSS and JavaScript.</p>
-        <div>
+        <p class="site-footer__note">Have a layout that misbehaves, or a small site to build?
+          <a href="mailto:contact.mohamedhatem@gmail.com">Email me</a>.</p>
+        <nav aria-label="Footer">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#approach">Approach</a>
+          <a href="#contact">Contact</a>
           <a href="https://github.com/mo7amedxv/portfolio" target="_blank" rel="noopener noreferrer">
             Source for this site
             <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
           </a>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-        </div>
+        </nav>
+        <p class="site-footer__legal">© <span id="current-year">2026</span> Mohamed Hatem. Built in Alexandria with HTML, Tailwind CSS and JavaScript.</p>
       </div>
     </footer>
 

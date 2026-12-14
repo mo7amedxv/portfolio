@@ -235,8 +235,7 @@ ol {
   font-size: var(--text-xs);
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .button-row {
@@ -265,8 +264,10 @@ ol {
   font-size: var(--text-sm);
 }
 
-.button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .button--primary {
@@ -274,19 +275,10 @@ ol {
   color: var(--accent-contrast);
 }
 
-.button--primary:hover {
-  background: var(--accent-hover);
-}
-
 .button--secondary {
   border-color: var(--line-strong);
   background: transparent;
   color: var(--ink);
-}
-
-.button--secondary:hover {
-  border-color: var(--ink);
-  background: var(--surface);
 }
 
 .text-link {
@@ -510,7 +502,8 @@ html[data-theme="dark"] .theme-icon--sun {
   height: 0.5rem;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  outline: 1px solid var(--line-strong);
+  outline-offset: 3px;
 }
 
 .hero__title {
@@ -879,7 +872,7 @@ html[data-theme="dark"] .theme-icon--sun {
   gap: 1.25rem;
   padding-block: 1.75rem;
   border-top: 1px solid var(--line);
-  grid-template-columns: 2.5rem minmax(9rem, 0.7fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(9rem, 0.7fr) minmax(0, 1.3fr);
 }
 
 .principles li:last-child {
@@ -1040,10 +1033,6 @@ html[data-theme="dark"] .theme-icon--sun {
   border-color: var(--accent-on-dark);
   background: var(--accent-on-dark);
   color: #172016;
-}
-
-.button--contact:hover {
-  background: #c6e1ba;
 }
 
 .button--contact:disabled {
@@ -1462,18 +1451,10 @@ html[data-theme="dark"] .theme-icon--sun {
   }
 
   .principles li {
-    grid-template-columns: 2rem 1fr;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 
-  .principles p {
-    grid-column: 2;
-  }
-
-  .site-footer__inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1558,3 +1539,89 @@ html[data-theme="dark"] .theme-icon--sun {
     text-underline-offset: 0.35rem;
   }
 }
+
+/* Footer layout */
+.site-footer__inner { display: grid; gap: 1rem; padding-block: 2.5rem 1.5rem; }
+.site-footer__note { max-width: var(--measure); color: var(--dark-ink); font-family: var(--font-display); font-size: var(--text-title); line-height: 1.3; }
+.site-footer__note a { text-decoration: underline; text-underline-offset: 0.2em; color: var(--accent-on-dark); }
+.site-footer nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.site-footer__legal { border-top: 1px solid #394135; padding-top: 1rem; }
+
+/* Press feedback. Only transform changes, and no ::after on :active (old Safari tap bug). */
+.button:active, .icon-button:active { transform: scale(0.97); }
+.button:disabled:active { transform: none; }
+
+/* ---------- Motion system: lines, masks and short travel. No glow, no blur. ---------- */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --fast: 220ms; --hover: 420ms; }
+.shot__link { position: relative; display: block; overflow: hidden; border-radius: 6px; border: 1px solid var(--line); }
+.shot--wide .shot__link img { border: 0; box-shadow: none; }
+.portrait picture { display: block; overflow: hidden; }
+.shot__badge { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.4rem 0.75rem; border-radius: 2px; background: var(--accent); color: var(--accent-contrast); font-size: var(--text-xs); font-weight: 600; }
+
+/* Buttons: a flat colour sweeps in from the left. */
+.button { background-image: linear-gradient(var(--sweep, transparent), var(--sweep, transparent)); background-repeat: no-repeat; background-size: 0% 100%; }
+.button.button--primary { --sweep: var(--accent-hover); background-color: var(--accent); }
+.button.button--secondary { --sweep: var(--accent-soft); }
+.button.button--contact { --sweep: #e3f2dc; background-color: var(--accent-on-dark); }
+/* Links: an underline draws in. */
+.text-link, .site-footer a, .social-links a, .contact-direct li a { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: left bottom; background-size: 0% 1.5px; }
+
+@media (hover: hover) {
+  .button:hover { transform: none; box-shadow: none; background-size: 100% 100%; }
+  .button.button--secondary:hover { border-color: var(--ink); }
+  .button:disabled:hover { background-size: 0% 100%; }
+  .text-link:hover, .site-footer a:hover, .social-links a:hover, .contact-direct li a:hover { background-size: 100% 1.5px; }
+  .shot__link:hover { border-color: var(--accent); }
+  .shot__link .shot__badge { opacity: 0; translate: 0 calc(100% + 0.75rem); }
+  .shot__link:hover .shot__badge { opacity: 1; translate: 0; }
+  .icon-button:hover { border-color: var(--ink); }
+}
+.shot__link:focus-visible .shot__badge { opacity: 1; translate: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-size var(--hover) var(--ease-out), color var(--fast), border-color var(--fast), transform var(--fast) var(--ease-out); }
+  .text-link, .site-footer a, .social-links a, .contact-direct li a { transition: background-size var(--hover) var(--ease-out), color var(--fast); }
+  .shot__link { transition: border-color var(--fast); }
+  .shot__link img, .shot__badge { transition: scale 700ms var(--ease-out), translate var(--hover) var(--ease-out), opacity var(--fast); }
+  .social-links .icon, .icon-button .icon { transition: translate var(--hover) var(--ease-out), rotate var(--hover) var(--ease-out); }
+  .site-nav a::after { transform-origin: right; transition: transform var(--hover) var(--ease-out); }
+  .site-nav a:hover::after, .site-nav a[aria-current="location"]::after { transform-origin: left; }
+  .field input, .field textarea { background: linear-gradient(var(--accent-on-dark), var(--accent-on-dark)) bottom left / 0% 2px no-repeat; transition: background-size var(--hover) var(--ease-out); }
+  .field input:focus, .field textarea:focus { background-size: 100% 2px; }
+
+  @media (hover: hover) {
+    .shot__link:hover img { scale: 1.025; }
+    .social-links a:hover .icon { translate: 0 -2px; }
+    .theme-toggle:hover .icon { rotate: 25deg; }
+    /* The arrow leaves on one side and comes back from the other. */
+    .button:hover .icon:last-child { animation: arrow 460ms var(--ease-out); transform: none; }
+    .text-link:hover .icon:last-child { transform: translate(3px, -3px); }
+  }
+  @keyframes arrow { 45% { translate: 14px 0; opacity: 0; } 46% { translate: -12px 0; opacity: 0; } }
+
+  /* Hero: meta, headline lines, copy, actions, then the rail. */
+  .hero__eyebrow, .hero__intro, .hero__bottom .button { animation: rise 560ms var(--ease-out) backwards; }
+  .hero__title > * { animation: line 760ms var(--ease-out) backwards; }
+  .hero__title span { animation-delay: 80ms; }
+  .hero__title em { animation-delay: 170ms; }
+  .hero__intro { animation-delay: 300ms; }
+  .hero__bottom .button { animation-delay: 370ms; }
+  .hero__bottom .button + .button { animation-delay: 420ms; }
+  .hero__rail li { animation: line 520ms var(--ease-out) backwards; animation-delay: 460ms; }
+  .hero__rail li:nth-child(2) { animation-delay: 510ms; }
+  .hero__rail li:nth-child(3) { animation-delay: 560ms; }
+  .hero__rail li:nth-child(4) { animation-delay: 610ms; }
+  @keyframes rise { from { opacity: 0; translate: 0 14px; } }
+  @keyframes line { from { translate: 0 0.4em; clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20% -5% -30% -5%); } }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 380ms; }
+}
+
+/* One underline per link: a faint resting line, with the hover line drawn over it. */
+.text-link, .contact-direct li a, .site-footer__note a, .site-footer nav a, .social-links a { text-decoration: none; background-position: left bottom 0.55rem, left bottom 0.55rem; }
+.text-link, .contact-direct li a, .site-footer__note a { background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--line-strong), var(--line-strong)); background-size: 0% 1.5px, 100% 1px; }
+.contact-direct li a { justify-self: start; padding-bottom: 2px; background-position: left bottom, left bottom; }
+@media (hover: hover) {
+  .text-link:hover, .contact-direct li a:hover, .site-footer__note a:hover { background-size: 100% 1.5px, 100% 1px; }
+}
+.brand__mark { transition: background-color var(--fast), color var(--fast); }
+@media (hover: hover) { .brand:hover .brand__mark { background: var(--ink); color: var(--bg); } }
