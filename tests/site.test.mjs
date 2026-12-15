@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import vm from "node:vm";
 
 const root = resolve(import.meta.dirname, "..");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const css = readFileSync(resolve(root, "src/input.css"), "utf8");
+const script = readFileSync(resolve(root, "script.js"), "utf8");
 
 const attributes = (tag, name) => {
   const pattern = new RegExp(`\\b${name}="([^"]*)"`, "g");
@@ -162,4 +164,244 @@ test("the JavaScript parses cleanly", () => {
     encoding: "utf8",
   });
   assert.equal(result.status, 0, result.stderr);
+});
+
+function createRevealHarness(initialBounds, { reducedMotion = false } = {}) {
+  const observers = [];
+  const documentListeners = {};
+  const windowListeners = {};
+  let bounds = initialBounds;
+
+  class TestElement {
+    constructor() {
+      this.animations = [];
+    }
+
+    getBoundingClientRect() {
+      return bounds;
+    }
+
+    closest() {
+      return this;
+    }
+
+    animate(frames, options) {
+      const animation = {
+        effect: {
+          target: this,
+          getComputedTiming: () => ({ endTime: options.delay + options.duration }),
+        },
+        playbackRate: 1,
+        playState: "running",
+        pauseCalls: 0,
+        playCalls: 0,
+        cancelCalls: 0,
+        finishCalls: 0,
+        pause() {
+          this.pauseCalls += 1;
+          this.playState = "paused";
+        },
+        play() {
+          this.playCalls += 1;
+          if (this.playState !== "finished") this.playState = "running";
+        },
+        cancel() {
+          this.cancelCalls += 1;
+          this.playState = "idle";
+        },
+        finish() {
+          this.finishCalls += 1;
+          this.playState = "finished";
+        },
+      };
+      this.animations.push({ frames, options, animation });
+      return animation;
+    }
+
+    contains(element) {
+      return element === this;
+    }
+  }
+
+  class TestIntersectionObserver {
+    constructor(callback, options) {
+      this.callback = callback;
+      this.options = options;
+      this.targets = new Set();
+      observers.push(this);
+    }
+
+    observe(element) {
+      this.targets.add(element);
+    }
+
+    unobserve(element) {
+      this.targets.delete(element);
+    }
+
+    deliver(element, isIntersecting = true, entryBounds = bounds) {
+      if (!this.targets.has(element)) return;
+      this.callback([
+        {
+          target: element,
+          isIntersecting,
+          boundingClientRect: entryBounds,
+        },
+      ]);
+    }
+  }
+
+  const mediaListeners = {};
+  const motionPreference = {
+    matches: reducedMotion,
+    addEventListener: (type, listener) => {
+      mediaListeners[type] = listener;
+    },
+  };
+  const target = new TestElement();
+  const document = {
+    documentElement: { dataset: {} },
+    activeElement: null,
+    addEventListener: (type, listener) => {
+      documentListeners[type] = listener;
+    },
+    getAnimations: () => target.animations.map(({ animation }) => animation),
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: (selector) => (selector === ".section-index" ? [target] : []),
+  };
+  const window = {
+    innerHeight: 1000,
+    innerWidth: 1200,
+    addEventListener: (type, listener) => {
+      windowListeners[type] = listener;
+    },
+    matchMedia: (query) =>
+      query === "(prefers-reduced-motion: reduce)"
+        ? motionPreference
+        : { matches: false, addEventListener() {} },
+    IntersectionObserver: TestIntersectionObserver,
+  };
+
+  vm.runInNewContext(script, {
+    Element: TestElement,
+    IntersectionObserver: TestIntersectionObserver,
+    document,
+    window,
+  });
+
+  return {
+    target,
+    observer: observers[0],
+    document,
+    documentListeners,
+    mediaListeners,
+    setBounds: (nextBounds) => {
+      bounds = nextBounds;
+    },
+    windowListeners,
+  };
+}
+
+test("scroll reveals skip content already visible near the viewport bottom", () => {
+  const { target, observer } = createRevealHarness({
+    top: 950,
+    bottom: 1010,
+    left: 10,
+    right: 110,
+  });
+
+  assert.equal(observer.targets.has(target), false);
+  assert.equal(target.animations.length, 0);
+});
+
+test("below-fold reveals are hidden before entry and play only once", () => {
+  const { target, observer, setBounds } = createRevealHarness({
+    top: 1001,
+    bottom: 1051,
+    left: 10,
+    right: 110,
+  });
+
+  assert.equal(observer.options.rootMargin, "0px");
+  assert.equal(observer.targets.has(target), true);
+  assert.equal(target.animations.length, 1);
+  const { animation } = target.animations[0];
+  assert.equal(animation.playState, "paused");
+  assert.equal(animation.pauseCalls, 1);
+
+  const enteredBounds = { top: 900, bottom: 950, left: 10, right: 110 };
+  setBounds(enteredBounds);
+  observer.deliver(target, true, enteredBounds);
+  observer.deliver(target);
+
+  assert.equal(animation.playCalls, 1);
+  assert.equal(observer.targets.has(target), false);
+});
+
+test("below-fold reveals are cancelled when a fast scroll passes them", () => {
+  const { target, observer, setBounds } = createRevealHarness({
+    top: 1001,
+    bottom: 1051,
+    left: 10,
+    right: 110,
+  });
+  const { animation } = target.animations[0];
+  const passedBounds = { top: -51, bottom: -1, left: 10, right: 110 };
+  setBounds(passedBounds);
+
+  observer.deliver(target, false, passedBounds);
+
+  assert.equal(animation.cancelCalls, 1);
+  assert.equal(animation.playCalls, 0);
+  assert.equal(observer.targets.has(target), false);
+});
+
+test("focus settles a queued reveal without allowing it to replay", () => {
+  const { target, observer, document, documentListeners } = createRevealHarness({
+    top: 1001,
+    bottom: 1051,
+    left: 10,
+    right: 110,
+  });
+  const { animation } = target.animations[0];
+  document.activeElement = target;
+
+  documentListeners.focusin();
+  observer.deliver(target);
+
+  assert.equal(animation.finishCalls, 1);
+  assert.equal(animation.playCalls, 0);
+  assert.equal(observer.targets.has(target), false);
+});
+
+test("reduced motion settles queued reveals without allowing them to replay", () => {
+  const { target, observer, mediaListeners } = createRevealHarness(
+    { top: 1001, bottom: 1051, left: 10, right: 110 },
+  );
+  const { animation } = target.animations[0];
+
+  mediaListeners.change({ matches: true });
+  observer.deliver(target);
+
+  assert.equal(animation.finishCalls, 1);
+  assert.equal(animation.playCalls, 0);
+  assert.equal(observer.targets.has(target), false);
+});
+
+test("printing settles queued reveals without allowing them to replay", () => {
+  const { target, observer, windowListeners } = createRevealHarness({
+    top: 1001,
+    bottom: 1051,
+    left: 10,
+    right: 110,
+  });
+  const { animation } = target.animations[0];
+
+  windowListeners.beforeprint();
+  observer.deliver(target);
+
+  assert.equal(animation.finishCalls, 1);
+  assert.equal(animation.playCalls, 0);
+  assert.equal(observer.targets.has(target), false);
 });

@@ -100,3 +100,12 @@ Run in this pass:
 - `npm test` on a partial working copy (the font, image and `dist/` files were not available): 16 of 19 pass. The three failures are missing-file checks (fonts, source fonts, responsive images). The unmodified files give the same 16 of 19, so the edits did not cause them. A full 19/19 needs a run in the complete repository.
 
 Not run in this pass: `npm run build:css`, `html-validate`, axe-core, and any browser check. In particular the menu button's new label, the success message clearing, and the guarded `finish()` have not been exercised in a browser; they are verified by reading the code and the diff only.
+
+## Scroll reveal correction, 15 December 2026
+
+- Below-fold reveal animations are prepared paused so their hidden start frame is applied before they enter the viewport. The observer plays each once at the viewport boundary; passed-over targets are cancelled back to their visible base style.
+- Focus, a switch to reduced motion, and `beforeprint` settle queued animations and remove their observers to prevent later replay.
+- `npm test`: 25/25, including tests for initially visible content, one-time playback, fast-scroll cleanup, focus, reduced motion and printing.
+- Chromium local check at 476 × 437: a below-fold target started paused/hidden, completed once on entry, did not replay after scrolling away and back, and the footer was visible after `beforeprint`. With reduced motion enabled, the target had no reveal animation.
+
+Not checked in this correction: other viewport sizes, Firefox, Safari, real touch devices, screen readers, or frame rate on slower hardware.

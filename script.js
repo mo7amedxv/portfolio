@@ -183,8 +183,8 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
-  // Content is visible by default. Each element is animated only at the moment
-  // it scrolls into view, so a script failure can never leave anything hidden.
+  // Content is visible by default. Below-fold elements are held at their
+  // animation start frame only after JavaScript successfully prepares a reveal.
   function initReveals() {
     if (calm.matches || !("IntersectionObserver" in window) || !Element.prototype.animate) {
       return;
@@ -270,41 +270,76 @@
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
-          // Jumped past during a fast scroll: stop watching and leave it alone.
+          const item = queued.get(target);
+          if (!item) return;
+
+          const bounds = target.getBoundingClientRect();
+          // Jumped past during a fast scroll: clear the paused effect and leave
+          // the element in its normal visible state.
           if (!isIntersecting) {
-            if (boundingClientRect.bottom <= 0) observer.unobserve(target);
+            if (bounds.bottom <= 0 || boundingClientRect.bottom <= 0) {
+              observer.unobserve(target);
+              queued.delete(target);
+              item.animation.cancel();
+            }
             return;
           }
+
+          // Ignore stale intersection entries if the visitor has already
+          // scrolled away before this callback runs.
+          if (
+            bounds.bottom <= 0 ||
+            bounds.top >= window.innerHeight ||
+            bounds.right <= 0 ||
+            bounds.left >= window.innerWidth
+          ) {
+            if (bounds.bottom <= 0) {
+              observer.unobserve(target);
+              queued.delete(target);
+              item.animation.cancel();
+            }
+            return;
+          }
+
           observer.unobserve(target);
-          const item = queued.get(target);
-          if (item) target.animate(item.frames, item.options);
+          queued.delete(target);
+          if (item.animation.playState !== "finished" && !calm.matches) {
+            item.animation.play();
+          }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+      { rootMargin: "0px", threshold: 0 },
     );
 
     plan.forEach(([selector, move, start, step, duration]) => {
       const groups = new Map();
       document.querySelectorAll(selector).forEach((element) => {
         if (seen.has(element)) return;
-        // Above the viewport, or already in view at load: leave it as it is.
-        if (element.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+        const bounds = element.getBoundingClientRect();
+        // Content already intersecting the viewport should not reveal on load.
+        if (
+          bounds.bottom > 0 &&
+          bounds.top < window.innerHeight &&
+          bounds.right > 0 &&
+          bounds.left < window.innerWidth
+        ) {
+          return;
+        }
         seen.add(element);
 
-        // Related elements share a stagger; each section restarts its own count.
         const group = element.closest("article, section, footer") || document.body;
         const index = groups.get(group) || 0;
         groups.set(group, index + 1);
 
-        queued.set(element, {
-          frames: moves[move],
-          options: {
-            duration,
-            delay: start + Math.min(index * step, 360),
-            easing: EASE,
-            fill: "backwards",
-          },
+        const animation = element.animate(moves[move], {
+          duration,
+          delay: start + Math.min(index * step, 360),
+          easing: EASE,
+          fill: "backwards",
         });
+        animation.pause();
+        animation.currentTime = 0;
+        queued.set(element, { animation });
         observer.observe(element);
       });
     });
@@ -313,8 +348,18 @@
     // playback rate of 0. Skip exactly those; any other error still surfaces.
     const finishIfPossible = (animation) => {
       const end = animation.effect?.getComputedTiming().endTime;
-      if (end === Infinity || animation.playbackRate === 0) return;
+      if (end === Infinity || animation.playbackRate === 0 || animation.playState === "finished") {
+        return;
+      }
       animation.finish();
+    };
+
+    const finishQueued = () => {
+      queued.forEach(({ animation }, target) => {
+        observer.unobserve(target);
+        queued.delete(target);
+        finishIfPossible(animation);
+      });
     };
 
     // Keyboard users never wait for an animation.
@@ -323,13 +368,25 @@
       if (!active) return;
       document.getAnimations().forEach((animation) => {
         const target = animation.effect?.target;
-        if (target && (target === active || target.contains(active))) finishIfPossible(animation);
+        if (target && (target === active || target.contains(active))) {
+          if (queued.get(target)?.animation === animation) {
+            observer.unobserve(target);
+            queued.delete(target);
+          }
+          finishIfPossible(animation);
+        }
       });
     });
 
     // If the visitor turns motion down while the page is open, settle everything.
     calm.addEventListener?.("change", (event) => {
       if (!event.matches) return;
+      finishQueued();
+      document.getAnimations().forEach(finishIfPossible);
+    });
+
+    window.addEventListener("beforeprint", () => {
+      finishQueued();
       document.getAnimations().forEach(finishIfPossible);
     });
   }
