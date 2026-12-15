@@ -36,7 +36,6 @@ Font pairing and line length, persuasion, cognitive load, perceived performance 
 - [Hover effects collection](https://camoa.github.io/dev-guides/css/css-craft/hover-effects-collection/) (a developer guide, not research): match the effect to the element, and do not imply that static content is clickable.
 - Applied: colour sweep on buttons, drawn underline on links, contained image zoom on project screenshots, small icon movement. Removed hover effects from static lists and every hover shadow. No magnetic or tilt effects: nothing here benefits from a moving target.
 - Scroll: masks for headings and images, a short settle for text, a side step for list rows. This replaces the revision above.
-<<<<<<< HEAD
 
 ## Premium interaction pass, 15 December 2026
 
@@ -56,5 +55,3 @@ Not researched this round: perceived performance of view transitions, touch-spec
 ### Current reveal timings (recorded 15 December 2026)
 
 Read from `script.js`, not newly researched. Scroll reveals run 380 to 1300 ms (most are 480 to 900 ms; screenshot scale-ins are the longest at 1300 ms), plus a stagger delay of up to 360 ms between grouped elements. That is **longer than the 100 to 500 ms range** from NN/g and the University of Michigan guidance above, and covers many more elements than the earlier "headings and screenshots only" version the owner found too busy. The reasoning is the one already given: each reveal plays once per view, not on every interaction. No source here shows these timings improve any outcome. If the page feels busy again, shorten the durations in the `plan` table in `script.js` before removing effects.
-=======
->>>>>>> origin/main

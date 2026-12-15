@@ -86,7 +86,6 @@ test("project links use the current live sites and repositories", () => {
 test("both case studies use local screenshots and no embedded pages", () => {
   assert.equal((html.match(/<article class="case-study"/g) || []).length, 2);
   assert.doesNotMatch(html, /<(?:iframe|embed|object|frame)\b/i);
-<<<<<<< HEAD
   // Each case study: a linked wide shot, a phone shot and a wider detail shot.
   assert.equal((html.match(/<figure class="shot /g) || []).length, 6);
   assert.equal((html.match(/<figure class="shot shot--wide/g) || []).length, 4);
@@ -113,9 +112,6 @@ test("the motion layer keeps movement behind pointer and reduced-motion queries"
   assert.ok(css.includes("@media (hover: hover) and (prefers-reduced-motion: no-preference)"));
   assert.ok(css.includes("@media (prefers-reduced-motion: no-preference)"));
   assert.ok(css.includes("@media (prefers-reduced-motion: reduce)"));
-=======
-  assert.equal((html.match(/<figure class="shot /g) || []).length, 4);
->>>>>>> origin/main
 });
 
 test("every responsive image candidate exists", () => {

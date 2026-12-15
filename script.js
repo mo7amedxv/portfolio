@@ -2,10 +2,7 @@
   "use strict";
 
   const root = document.documentElement;
-<<<<<<< HEAD
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-=======
->>>>>>> origin/main
 
   function initTheme() {
     const button = document.getElementById("theme-toggle");
@@ -27,12 +24,7 @@
     button.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       // Cross-fade where supported, unless the visitor asked for less motion.
-<<<<<<< HEAD
       if (document.startViewTransition && !calm.matches) {
-=======
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (document.startViewTransition && !calm) {
->>>>>>> origin/main
         document.startViewTransition(() => update(next));
       } else {
         update(next);
@@ -63,20 +55,12 @@
     const close = (returnFocus = false) => {
       nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
-<<<<<<< HEAD
-=======
-      toggle.setAttribute("aria-label", "Open navigation");
->>>>>>> origin/main
       if (returnFocus) toggle.focus();
     };
 
     const open = () => {
       nav.classList.add("is-open");
       toggle.setAttribute("aria-expanded", "true");
-<<<<<<< HEAD
-=======
-      toggle.setAttribute("aria-label", "Close navigation");
->>>>>>> origin/main
     };
 
     toggle.addEventListener("click", () => {
@@ -118,22 +102,15 @@
     };
 
     if ("IntersectionObserver" in window) {
-<<<<<<< HEAD
       // A zero-height band a third of the way down the viewport: whichever
       // section crosses it is the one being read.
-=======
->>>>>>> origin/main
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) setCurrent(entry.target.id);
           });
         },
-<<<<<<< HEAD
         { rootMargin: "-30% 0px -70% 0px", threshold: 0 },
-=======
-        { rootMargin: "-24% 0px -64% 0px", threshold: 0 },
->>>>>>> origin/main
       );
       sections.forEach((section) => observer.observe(section));
       // The hero has no nav link; observing it clears the current state at the top.
@@ -155,7 +132,6 @@
       else delete status.dataset.state;
     };
 
-<<<<<<< HEAD
     // Tracks whether the visible message is the success note, so editing the
     // form afterwards clears it. Errors are cleared the same way as before.
     let showingSuccess = false;
@@ -165,20 +141,13 @@
         showingSuccess = false;
         setStatus("");
       }
-=======
-    form.addEventListener("input", () => {
-      if (status.dataset.state === "error") setStatus("");
->>>>>>> origin/main
     });
 
     form.addEventListener("submit", async (event) => {
       if (!form.checkValidity()) return;
 
       event.preventDefault();
-<<<<<<< HEAD
       showingSuccess = false;
-=======
->>>>>>> origin/main
       button.disabled = true;
       label.textContent = "Sending…";
       setStatus("Sending your message…");
@@ -196,10 +165,7 @@
 
         form.reset();
         setStatus("Thanks, your message was sent.");
-<<<<<<< HEAD
         showingSuccess = true;
-=======
->>>>>>> origin/main
       } catch {
         setStatus(
           "That didn’t send. Your text is still here, so try again or email contact.mohamedhatem@gmail.com.",
@@ -217,7 +183,6 @@
     if (year) year.textContent = String(new Date().getFullYear());
   }
 
-<<<<<<< HEAD
   // Content is visible by default. Each element is animated only at the moment
   // it scrolls into view, so a script failure can never leave anything hidden.
   function initReveals() {
@@ -340,74 +305,10 @@
             fill: "backwards",
           },
         });
-=======
-  // Content is visible by default. An element is animated only at the moment it
-  // scrolls into view, so a script failure can never leave anything hidden.
-  function initReveals() {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (calm || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
-
-    const full = "inset(-20% -5% -30% -5%)";
-    // One visual language: headings and pictures are unmasked, text settles,
-    // list rows slide a short way in reading order.
-    const moves = {
-      mask: [{ clipPath: "inset(0 0 100% 0)", translate: "0 0.4em" }, { clipPath: full, translate: "0 0" }],
-      across: [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
-      up: [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
-      zoom: [{ scale: 1.08 }, { scale: 1 }],
-      settle: [{ opacity: 0, translate: "0 14px" }, { opacity: 1, translate: "0 0" }],
-      row: [{ opacity: 0, translate: "-18px 0" }, { opacity: 1, translate: "0 0" }],
-    };
-    // [selector, movement, start delay, step between siblings, duration] in ms
-    const plan = [
-      [".section-index, .case-study__number", "row", 0, 0, 500],
-      [".section-heading h2, .case-study__header h3, .site-footer__note", "mask", 80, 0, 760],
-      [".section-heading > div > p, .case-study__tagline", "settle", 200, 0, 560],
-      [".shot--wide", "across", 0, 0, 900],
-      [".shot--wide img", "zoom", 0, 0, 1100],
-      [".shot--phone", "up", 180, 0, 800],
-      [".portrait", "up", 0, 0, 900],
-      [".portrait img", "zoom", 0, 0, 1100],
-      [".case-study__lead, .about__copy > p", "settle", 0, 60, 600],
-      [".case-study__detail", "settle", 0, 100, 600],
-      [".tech-list li", "settle", 0, 35, 420],
-      [".principles li, .about__facts li, .toolkit dl > div, .contact-direct li", "row", 0, 70, 520],
-      [".toolkit h3, .contact-form .field, .contact-form__bottom", "settle", 0, 60, 560],
-    ];
-    const settings = new Map();
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ isIntersecting, boundingClientRect, target }) => {
-        // Jumped past during a fast scroll: leave it alone and stop watching.
-        if (!isIntersecting) {
-          if (boundingClientRect.bottom < 0) observer.unobserve(target);
-          return;
-        }
-        observer.unobserve(target);
-        // Already well inside the screen: hiding it now would look like a flicker.
-        if (boundingClientRect.top < window.innerHeight * 0.6) return;
-        settings.get(target).forEach(([move, delay, duration]) => {
-          target.animate(moves[move], {
-            duration,
-            delay,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            fill: "backwards",
-          });
-        });
-      });
-    });
-
-    plan.forEach(([selector, move, start, step, duration]) => {
-      document.querySelectorAll(selector).forEach((element) => {
-        if (element.getBoundingClientRect().top < window.innerHeight) return;
-        const index = [...element.parentElement.children].indexOf(element);
-        settings.set(element, [[move, start + Math.min(index * step, 350), duration]]);
->>>>>>> origin/main
         observer.observe(element);
       });
     });
 
-<<<<<<< HEAD
     // finish() throws InvalidStateError for an infinite animation or one with a
     // playback rate of 0. Skip exactly those; any other error still surfaces.
     const finishIfPossible = (animation) => {
@@ -431,14 +332,6 @@
       if (!event.matches) return;
       document.getAnimations().forEach(finishIfPossible);
     });
-=======
-    // Keyboard users never wait for an animation.
-    document.addEventListener("focusin", () => {
-      document.getAnimations().forEach((animation) => {
-        if (animation.effect?.target?.contains(document.activeElement)) animation.finish();
-      });
-    });
->>>>>>> origin/main
   }
 
   initTheme();

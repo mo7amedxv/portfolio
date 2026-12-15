@@ -14,10 +14,7 @@ The site is built around a simple idea: **show the work and the reasoning behind
 - Detailed project sections for elKaeron and Jadwaly, each with real screenshots, live and source links
 - About, working approach, and repository-backed toolkit sections
 - Keyboard-friendly mobile navigation and visible focus states
-<<<<<<< HEAD
 - A motion system built on CSS and the Web Animations API: a timed hero entrance, one IntersectionObserver driving varied scroll reveals (masks, wipes, rows, hairlines, image settles), drawn link underlines, button press feedback and directional icon movement — with no animation library
-=======
->>>>>>> origin/main
 - Reduced-motion and forced-colours handling
 - A Formspree contact form with native HTML validation and an optional JavaScript submission flow
 - Local fonts and an optimized AVIF/WebP portrait
@@ -93,12 +90,8 @@ The tests check:
 - Current project live/source URLs
 - Production metadata and structured data
 - Contact endpoint and required fields
-<<<<<<< HEAD
 - Reduced-motion and forced-colours rules, and the motion media queries
 - Case-study facts, detail columns and link markup, decorative labels marked `aria-hidden`
-=======
-- Reduced-motion and forced-colours rules
->>>>>>> origin/main
 - JavaScript syntax
 
 Browser-based visual, interaction, responsive, and axe-core checks are documented in `QA.md`.
@@ -108,11 +101,7 @@ Browser-based visual, interaction, responsive, and axe-core checks are documente
 ```text
 portfolio/
 ├── index.html                 # All page content and project case studies
-<<<<<<< HEAD
 ├── script.js                  # Theme, navigation, scroll reveals, and progressive form enhancement
-=======
-├── script.js                  # Theme, navigation, and progressive form enhancement
->>>>>>> origin/main
 ├── src/input.css              # Design tokens, fonts, components, and responsive rules
 ├── dist/output.css            # Compiled/minified CSS served by the site
 ├── fonts/
@@ -120,10 +109,7 @@ portfolio/
 │   └── IBM_Plex_Sans/          # Body and interface face, plus Arabic + OFL licence
 ├── images/                    # projects/ (screenshots), portrait, and social image
 ├── tests/site.test.mjs        # Dependency-free static checks
-<<<<<<< HEAD
 ├── docs/                      # Motion and copywriting research notes
-=======
->>>>>>> origin/main
 ├── package.json
 └── QA.md                      # Browser QA record and remaining limitations
 ```
