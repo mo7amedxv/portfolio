@@ -1505,25 +1505,26 @@ html[data-theme="dark"] .theme-icon--moon {
 
 .site-footer__note a {
   color: var(--accent-on-dark);
-  background-image:
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(var(--line-strong), var(--line-strong));
-  background-repeat: no-repeat;
-  background-position: left bottom 0.55rem, left bottom 0.55rem;
-  background-size: 0% 1.5px, 100% 1px;
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.55rem;
   transition:
-    background-size var(--t-move) var(--ease-out),
-    color var(--t-hover) ease;
+    color var(--t-hover) ease,
+    text-decoration-color var(--t-hover) ease,
+    text-decoration-thickness var(--t-move) var(--ease-out);
 }
 
 @media (hover: hover) {
   .site-footer__note a:hover {
-    background-size: 100% 1.5px, 100% 1px;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1.5px;
   }
 }
 
 .site-footer__note a:focus-visible {
-  background-size: 100% 1.5px, 100% 1px;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
 }
 
 .site-footer nav {
@@ -1559,7 +1560,7 @@ html[data-theme="dark"] .theme-icon--moon {
   background-size: 100% 1.5px;
 }
 
-.site-footer a[href="#top"] span {
+.site-footer a[href="#top"] .icon--back-to-top {
   display: inline-block;
   transition: translate 320ms var(--ease-out);
 }
@@ -1611,8 +1612,8 @@ html[data-theme="dark"] .theme-icon--moon {
     translate: 2px -2px;
   }
 
-  .site-footer a[href="#top"]:hover span,
-  .site-footer a[href="#top"]:focus-visible span {
+  .site-footer a[href="#top"]:hover .icon--back-to-top,
+  .site-footer a[href="#top"]:focus-visible .icon--back-to-top {
     translate: 0 -3px;
   }
 }

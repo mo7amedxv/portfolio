@@ -40,6 +40,16 @@ test("all aria-controls relationships resolve", () => {
   controls.forEach((id) => assert.ok(ids.includes(id), `Missing controlled element #${id}`));
 });
 
+test("the back-to-top link uses an aria-hidden upward SVG icon", () => {
+  const link = html.match(/<a href="#top">[\s\S]*?<\/a>/)?.[0];
+  assert.ok(link);
+  assert.match(html, /<symbol id="icon-arrow-up" viewBox="0 0 24 24">/);
+  assert.match(link, /<svg class="icon icon--back-to-top" aria-hidden="true">\s*<use href="#icon-arrow-up"><\/use>\s*<\/svg>/);
+  assert.doesNotMatch(link, /<span/);
+  assert.match(css, /\.site-footer a\[href="#top"\]:hover \.icon--back-to-top/);
+  assert.match(css, /\.site-footer a\[href="#top"\]:focus-visible \.icon--back-to-top/);
+});
+
 test("all explicit form labels point at existing fields", () => {
   const labels = attributes(html, "for");
   assert.ok(labels.length >= 4);
@@ -114,6 +124,15 @@ test("the motion layer keeps movement behind pointer and reduced-motion queries"
   assert.ok(css.includes("@media (hover: hover) and (prefers-reduced-motion: no-preference)"));
   assert.ok(css.includes("@media (prefers-reduced-motion: no-preference)"));
   assert.ok(css.includes("@media (prefers-reduced-motion: reduce)"));
+});
+
+test("the footer email link uses one underline that strengthens on hover and focus", () => {
+  const linkRule = css.match(/\.site-footer__note a\s*\{([^}]+)\}/)?.[1];
+  assert.ok(linkRule);
+  assert.match(linkRule, /text-decoration-line:\s*underline/);
+  assert.doesNotMatch(linkRule, /background-image/);
+  assert.match(css, /\.site-footer__note a:hover\s*\{[^}]*text-decoration-color:\s*currentColor/s);
+  assert.match(css, /\.site-footer__note a:focus-visible\s*\{[^}]*text-decoration-color:\s*currentColor/s);
 });
 
 test("every responsive image candidate exists", () => {
