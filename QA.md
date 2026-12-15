@@ -41,27 +41,37 @@ Project claims: elKaeron has 79 tests (67 passed, 12 database tests skipped here
 
 ## Motion pass, 14 December 2026
 
+<<<<<<< HEAD
 *Superseded by the Premium interaction pass below (15 December 2026). Kept as a historical record; it does not describe the current motion.*
 
+=======
+>>>>>>> origin/main
 This replaces the earlier motion description. Passed: build, `npm test` 16/16; Chromium at 320 to 1920 px: scroll reveals run, nothing left transparent, no horizontal overflow or page errors; reduced motion starts no script animations; page loads with JavaScript disabled; a 1280 px recording was reviewed by sampled frames.
 
 Not checked: Firefox, Safari, real touch devices, frame rate on slow hardware, axe-core. Scroll-linked effects (progress bar, section opening, drift) only run in browsers that support scroll timelines.
 
 ## Motion reduced, 14 December 2026
 
+<<<<<<< HEAD
 *Superseded by the Premium interaction pass below (15 December 2026). Kept as a historical record; it does not describe the current motion.*
 
+=======
+>>>>>>> origin/main
 At the owner’s request: kept a shorter hero entrance, a small rise on headings and screenshots, and hover feedback on buttons, screenshots and links. Removed the other reveals and the scroll-linked effects. This replaces the motion pass above.
 
 ## Hover and scroll pass, 14 December 2026
 
+<<<<<<< HEAD
 *Superseded by the Premium interaction pass below (15 December 2026). Kept as a historical record; it does not describe the current motion.*
 
+=======
+>>>>>>> origin/main
 This replaces the earlier motion notes. Passed: build, `npm test` 16/16; Chromium at 320 to 1920 px with slow and fast scrolling (no element left hidden, no horizontal overflow, no page errors); 28 links and buttons hovered in light and dark with no box, text or filter shadow; reduced motion starts no scroll animations. Not checked: Firefox, Safari, real touch devices, frame rate, layout-shift metrics. Scroll reveals use `clip-path` as well as transform and opacity.
 
 ## Hover bug fix, 14 December 2026
 
 Fixed: older `background` shorthands removed the button colour sweep and made the secondary button text invisible on hover; some links showed two underlines; the logo link had no hover state. Passed: build, `npm test` 16/16, hovered screenshots of each link and button type in Chromium, light and dark. Touch devices, Safari and Firefox not checked.
+<<<<<<< HEAD
 
 ## Premium interaction pass, 15 December 2026
 
@@ -100,3 +110,5 @@ Run in this pass:
 - `npm test` on a partial working copy (the font, image and `dist/` files were not available): 16 of 19 pass. The three failures are missing-file checks (fonts, source fonts, responsive images). The unmodified files give the same 16 of 19, so the edits did not cause them. A full 19/19 needs a run in the complete repository.
 
 Not run in this pass: `npm run build:css`, `html-validate`, axe-core, and any browser check. In particular the menu button's new label, the success message clearing, and the guarded `finish()` have not been exercised in a browser; they are verified by reading the code and the diff only.
+=======
+>>>>>>> origin/main
