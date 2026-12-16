@@ -109,3 +109,13 @@ Not run in this pass: `npm run build:css`, `html-validate`, axe-core, and any br
 - Chromium local check at 476 × 437: a below-fold target started paused/hidden, completed once on entry, did not replay after scrolling away and back, and the footer was visible after `beforeprint`. With reduced motion enabled, the target had no reveal animation.
 
 Not checked in this correction: other viewport sizes, Firefox, Safari, real touch devices, screen readers, or frame rate on slower hardware.
+
+## Editorial mobile navigation, 16 December 2026
+
+- Replaced the mobile dropdown with an opaque, viewport-filling navigation overlay. The logo, theme switch and close control remain visible above it; links use the existing serif and theme tokens.
+- The open menu locks page scrolling, makes background content inert, traps keyboard focus, closes with Escape, and closes on section navigation. Theme changes apply to the overlay.
+- Chromium checks at 320 × 640, 375 × 667, 430 × 932, 768 × 1024 and 860 × 1000: full viewport coverage, all links within the overlay, logo visible, no horizontal overflow.
+- Interaction checks: scroll remains fixed while open; light/dark theme switching; Tab and Shift+Tab containment; Escape restores focus; section links close and navigate; resizing across the 860 px breakpoint restores the appropriate mobile/desktop navigation state.
+- `npm run build:css`, `npm test` (27/27) and `git diff --check` passed.
+
+Not checked: Safari, Firefox, real devices, or screen-reader behavior.
