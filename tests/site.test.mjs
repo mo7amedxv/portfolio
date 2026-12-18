@@ -167,6 +167,41 @@ test("the CSS includes reduced-motion and forced-colours handling", () => {
   assert.ok(css.includes("@media (forced-colors: active)"));
 });
 
+test("text selection is disabled only for interactive and decorative UI", () => {
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) =>
+    /(?:^|;)\s*user-select:\s*none\s*;/.test(body),
+  );
+  const selectors = rules.flatMap(([, selector]) =>
+    selector.split(",").map((item) => item.trim()),
+  );
+
+  assert.deepEqual(selectors.sort(), [
+    ".availability > span",
+    ".brand__mark",
+    ".button",
+    ".icon",
+    ".icon-button",
+    ".shot__badge",
+    ".site-footer nav a",
+    ".site-nav a",
+  ]);
+  rules.forEach(([, , body]) => {
+    assert.match(body, /-webkit-user-select:\s*none/);
+    assert.match(body, /user-select:\s*none/);
+  });
+});
+
+test("meaningful text links remain selectable instead of dragging the link", () => {
+  const brand = html.match(/<a class="brand"[^>]*>/)?.[0];
+  assert.match(brand || "", /draggable="false"/);
+  assert.equal((html.match(/<a class="text-link"[^>]*draggable="false"/g) || []).length, 2);
+  assert.equal((html.match(/<a href="mailto:[^"]+" draggable="false">/g) || []).length, 2);
+  assert.match(html, /<a href="tel:[^"]+" draggable="false">/);
+
+  const socialLinks = html.match(/<div class="social-links">([\s\S]*?)<\/div>/)?.[1] || "";
+  assert.equal((socialLinks.match(/<a\b[^>]*draggable="false"/g) || []).length, 2);
+});
+
 test("the copy avoids the generic phrases excluded by the brief", () => {
   const phrases = [
     "passionate developer",
