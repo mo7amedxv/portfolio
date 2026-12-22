@@ -5,6 +5,11 @@
   },
   "scripts": {
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+<<<<<<< HEAD
     "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+=======
+    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "test": "node --test"
+>>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
   }
 }

@@ -51,3 +51,10 @@ What was taken:
 Applied: a timed CSS entrance for the hero (label, masked headline lines, intro, buttons, rail); one IntersectionObserver and WAAPI for scroll reveals with a different movement per content type — mask for headings, wipe for frames, image scale inside a wipe, row from the side for list items, chip, hairline draw, settle, fade. Elements already on screen at load are never hidden; anything scrolled past unseen is skipped; focus finishes a reveal early. Every hover is colour, border, underline, transform, scale or clip-path; no shadow, filter or glow. The theme switch uses a view transition where the browser supports it. Reduced motion turns all of it off.
 
 Not researched this round: perceived performance of view transitions, touch-specific hover alternatives beyond hiding hover styles, Safari's animation behaviour. No claim is made that any of these choices raised a measured outcome.
+<<<<<<< HEAD
+=======
+
+### Current reveal timings (recorded 15 December 2026)
+
+Read from `script.js`, not newly researched. Scroll reveals run 380 to 1300 ms (most are 480 to 900 ms; screenshot scale-ins are the longest at 1300 ms), plus a stagger delay of up to 360 ms between grouped elements. That is **longer than the 100 to 500 ms range** from NN/g and the University of Michigan guidance above, and covers many more elements than the earlier "headings and screenshots only" version the owner found too busy. The reasoning is the one already given: each reveal plays once per view, not on every interaction. No source here shows these timings improve any outcome. If the page feels busy again, shorten the durations in the `plan` table in `script.js` before removing effects.
+>>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
