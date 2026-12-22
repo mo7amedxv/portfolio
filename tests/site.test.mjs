@@ -3,18 +3,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
-<<<<<<< HEAD
-=======
 import vm from "node:vm";
->>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
 
 const root = resolve(import.meta.dirname, "..");
 const html = readFileSync(resolve(root, "index.html"), "utf8");
 const css = readFileSync(resolve(root, "src/input.css"), "utf8");
-<<<<<<< HEAD
-=======
 const script = readFileSync(resolve(root, "script.js"), "utf8");
->>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
 
 const attributes = (tag, name) => {
   const pattern = new RegExp(`\\b${name}="([^"]*)"`, "g");
@@ -46,8 +40,6 @@ test("all aria-controls relationships resolve", () => {
   controls.forEach((id) => assert.ok(ids.includes(id), `Missing controlled element #${id}`));
 });
 
-<<<<<<< HEAD
-=======
 test("the back-to-top link uses an aria-hidden upward SVG icon", () => {
   const link = html.match(/<a href="#top">[\s\S]*?<\/a>/)?.[0];
   assert.ok(link);
@@ -58,7 +50,6 @@ test("the back-to-top link uses an aria-hidden upward SVG icon", () => {
   assert.match(css, /\.site-footer a\[href="#top"\]:focus-visible \.icon--back-to-top/);
 });
 
->>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
 test("all explicit form labels point at existing fields", () => {
   const labels = attributes(html, "for");
   assert.ok(labels.length >= 4);
@@ -135,8 +126,6 @@ test("the motion layer keeps movement behind pointer and reduced-motion queries"
   assert.ok(css.includes("@media (prefers-reduced-motion: reduce)"));
 });
 
-<<<<<<< HEAD
-=======
 test("the footer email link uses one underline that strengthens on hover and focus", () => {
   const linkRule = css.match(/\.site-footer__note a\s*\{([^}]+)\}/)?.[1];
   assert.ok(linkRule);
@@ -146,7 +135,6 @@ test("the footer email link uses one underline that strengthens on hover and foc
   assert.match(css, /\.site-footer__note a:focus-visible\s*\{[^}]*text-decoration-color:\s*currentColor/s);
 });
 
->>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
 test("every responsive image candidate exists", () => {
   const candidates = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((match) =>
     match[1].split(",").map((entry) => entry.trim().split(/\s+/)[0]),
@@ -179,8 +167,6 @@ test("the CSS includes reduced-motion and forced-colours handling", () => {
   assert.ok(css.includes("@media (forced-colors: active)"));
 });
 
-<<<<<<< HEAD
-=======
 test("text selection is disabled only for interactive and decorative UI", () => {
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) =>
     /(?:^|;)\s*user-select:\s*none\s*;/.test(body),
@@ -216,7 +202,6 @@ test("meaningful text links remain selectable instead of dragging the link", () 
   assert.equal((socialLinks.match(/<a\b[^>]*draggable="false"/g) || []).length, 2);
 });
 
->>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
 test("the copy avoids the generic phrases excluded by the brief", () => {
   const phrases = [
     "passionate developer",
@@ -234,8 +219,6 @@ test("the JavaScript parses cleanly", () => {
   });
   assert.equal(result.status, 0, result.stderr);
 });
-<<<<<<< HEAD
-=======
 
 function createRevealHarness(initialBounds, { reducedMotion = false } = {}) {
   const observers = [];
@@ -476,4 +459,3 @@ test("printing settles queued reveals without allowing them to replay", () => {
   assert.equal(animation.playCalls, 0);
   assert.equal(observer.targets.has(target), false);
 });
->>>>>>> 13f220a42f98e8ef4d702b7898fd60bcf7934cda
