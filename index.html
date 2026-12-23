@@ -142,7 +142,7 @@
           <a href="#" class="logo-text text-ink font-display">Mohamed</a>
         </div>
         <nav
-          class="nav-links absolute inset-x-0 top-[60px] z-40 flex h-0 flex-col items-start divide-y divide-line overflow-hidden border-b border-line bg-surface-raised p-6 text-[0.92rem] opacity-0 invisible transition-all duration-300 [&.show]:visible [&.show]:opacity-100 [&.show]:h-[323px] md:static md:h-auto md:flex-row md:items-center md:gap-8 md:divide-y-0 md:visible md:opacity-100 md:overflow-visible md:border-0 md:bg-transparent md:p-0"
+          class="nav-links flex text-[0.92rem] md:flex-row md:items-center md:gap-8"
           id="navLinks"
         >
           <a
@@ -172,6 +172,16 @@
             href="#contact"
             >Contact</a
           >
+          <a
+            class="nav-cta inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast md:hidden"
+            href="https://wa.me/201221121083"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get in Touch on WhatsApp (opens in a new tab)"
+          >
+            <svg aria-hidden="true" focusable="false" class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+            Get in Touch
+          </a>
         </nav>
         <div class="nav-right flex items-center gap-3">
           <button
@@ -205,22 +215,25 @@
     <main id="main-content">
       <section
         id="home"
-        class="relative flex min-h-[calc(100svh-60px)] items-center overflow-hidden py-16 md:py-24"
+        class="relative flex items-center overflow-hidden pt-10 pb-16 sm:pt-16 md:min-h-[calc(100svh-60px)] md:py-24"
       >
         <div class="hero-grid-bg" aria-hidden="true"></div>
         <div
-          class="hero-inner container relative mx-auto grid w-full max-w-container items-center gap-12 py-0 px-8 lg:grid-cols-[1.1fr_0.9fr]"
+          class="hero-inner container relative mx-auto grid w-full max-w-container items-center gap-12 py-0 px-8 md:grid-cols-[minmax(0,1fr)_clamp(240px,30vw,300px)] lg:grid-cols-[1.1fr_0.9fr]"
         >
 <div class="min-w-0">
           <h1
-            class="mb-3 font-display text-[clamp(2.6rem,7vw,4.25rem)] font-bold leading-[1.05] tracking-tight"
+            class="mb-3 font-display text-[clamp(3.25rem,15vw,3.75rem)] sm:text-[clamp(2.6rem,7vw,4.25rem)] font-bold leading-[1.05] tracking-tight"
           >
-            Mohamed Hatem
+            <span class="block sm:inline">Mohamed</span>
+            <span class="block sm:inline">Hatem</span>
           </h1>
           <p
-            class="mb-8 font-display text-[clamp(0.9rem,2.5vw,1.5rem)] font-medium text-ink-soft"
+            class="mb-8 font-display text-[clamp(1.0625rem,2.5vw,1.5rem)] font-medium text-ink-soft"
           >
-            Front-End Developer • Alexandria, Egypt
+            <span class="block sm:inline">Front-End Developer</span>
+            <span class="hidden sm:inline">•</span>
+            <span class="block sm:inline">Alexandria, Egypt</span>
           </p>
           <p
             class="mb-10 max-w-[600px] text-[1.05rem] leading-relaxed text-ink-soft"
@@ -230,20 +243,20 @@
             GitHub with full commit history, if you want to see how it came
             together.
           </p>
-          <div class="flex flex-wrap gap-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
             <a
               href="https://wa.me/201221121083"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Get in Touch on WhatsApp (opens in a new tab)"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast transition-all duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95 cta-primary cta"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast transition-all duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95 max-sm:min-h-12 cta-primary cta"
             >
               <svg aria-hidden="true" focusable="false" class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
               Get in Touch
             </a>
             <a
               href="#projects"
-              class="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-accent hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95 cta cta-secondary btn-fill"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-accent hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95 max-sm:min-h-12 cta cta-secondary btn-fill"
             >
               <svg aria-hidden="true" focusable="false" class="h-[18px] w-[18px] shrink-0" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg>
               View Projects
@@ -260,6 +273,10 @@
               />
 </div>
 </div>
+        <a href="#projects" class="scroll-hint" aria-label="Scroll to projects">
+          <span aria-hidden="true">Scroll</span>
+          <span class="scroll-hint-line" aria-hidden="true"></span>
+        </a>
       </section>
       <section
         id="projects"
@@ -271,12 +288,6 @@
           <div
             class="section-head relative isolate mb-14 max-w-[640px] md:mb-20"
           >
-            <span
-              class="ghost-num pointer-events-none absolute right-[-0.4rem] top-[-1.6rem] z-[-1] select-none font-display text-[clamp(4.5rem,9vw,7.5rem)] font-bold leading-none text-ink-ghost"
-              aria-hidden="true"
-            >
-              01
-            </span>
 
             <h2
               class="font-display text-[clamp(2rem,4vw,2.5rem)] font-semibold tracking-[-0.02em]"
@@ -578,21 +589,13 @@
         </div>
       </section>
       <section id="about" class="about py-16 md:py-24">
-        <div class="about-inner container px-8 max-w-container mx-auto w-full">
-          <div class="section-head relative isolate mb-10 max-w-[640px] min-[970px]:mb-16">
-            <span
-              class="ghost-num pointer-events-none absolute right-[-0.4rem] top-[-1.6rem] z-[-1] select-none font-display text-[clamp(4.5rem,9vw,7.5rem)] font-bold leading-none text-ink-ghost"
-              aria-hidden="true"
-              >02</span
-            >
-            <h2 class="font-display text-[clamp(2rem,4vw,2.5rem)] font-semibold tracking-[-0.02em]">
-              About
+        <div class="about-inner container grid w-full max-w-container items-center gap-10 px-8 mx-auto md:grid-cols-2 md:gap-12 lg:gap-16">
+          <div>
+            <h2 class="mb-6 font-display text-[clamp(2rem,4vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] sm:text-balance">
+              I'm Mohamed, a frontend developer based in Alexandria, Egypt.
             </h2>
-          </div>
-          <div class="grid grid-cols-1 gap-12 border-t border-line pt-12 min-[970px]:grid-cols-12">
-            <div class="about-text space-y-6 font-body text-base leading-relaxed text-ink-soft min-[970px]:col-span-7">
+            <div class="about-text space-y-6 font-body text-base lg:text-lg leading-relaxed text-ink-soft">
               <p class="max-w-[60ch]">
-                I'm Mohamed, a frontend developer based in Alexandria, Egypt.
                 HTML and CSS are my bread and butter, and I build interfaces
                 that hold up on any screen. JavaScript's next, I'm learning it
                 by putting it straight into real projects instead of just
@@ -605,24 +608,17 @@
                 build from scratch.
               </p>
             </div>
-            <div class="border-t border-line pt-10 min-[970px]:col-span-5 min-[970px]:border-l min-[970px]:border-t-0 min-[970px]:pl-10 min-[970px]:pt-0">
-              <h3 class="mb-5 font-display text-base font-semibold text-ink">Details</h3>
-              <dl class="divide-y divide-line">
-                <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4 first:pt-0">
-                  <dt class="text-ink-soft">Role</dt>
-                  <dd class="font-display font-medium text-ink">Front-End Developer</dd>
-                </div>
-                <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4 first:pt-0">
-                  <dt class="text-ink-soft">Location</dt>
-                  <dd class="font-display font-medium text-ink">Alexandria, Egypt</dd>
-                </div>
-                <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4 first:pt-0">
-                  <dt class="text-ink-soft">Availability</dt>
-                  <dd class="font-display font-medium text-ink">Open for freelance</dd>
-                </div>
-              </dl>
-            </div>
           </div>
+          <figure class="about-photo md:order-first">
+            <img
+              src="images/mohamed.avif"
+              alt="Mohamed Hatem"
+              width="800"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
       <section id="skills" class="skills border-y border-line bg-surface-raised py-16 md:py-24">
@@ -630,12 +626,6 @@
           <div
             class="section-head relative isolate mb-10 max-w-[640px] md:mb-16"
           >
-            <span
-              class="ghost-num pointer-events-none absolute right-[-0.4rem] top-[-1.6rem] z-[-1] select-none font-display text-[clamp(4.5rem,9vw,7.5rem)] font-bold leading-none text-ink-ghost"
-              aria-hidden="true"
-            >
-              03
-            </span>
 
             <h2
               class="font-display text-[clamp(2rem,4vw,2.5rem)] font-semibold tracking-[-0.02em]"
@@ -815,15 +805,7 @@
         <div
           class="contact-inner container px-8 max-w-container mx-auto w-full"
         >
-          <div
-            class="section-head relative isolate mb-10 max-w-[640px] min-[970px]:mb-16"
-          >
-            <span
-              class="ghost-num pointer-events-none absolute right-[-0.4rem] top-[-1.6rem] z-[-1] select-none font-display text-[clamp(4.5rem,9vw,7.5rem)] font-bold leading-none text-ink-ghost"
-              aria-hidden="true"
-            >
-              04
-            </span>
+          <div class="section-head mb-8">
 
             <h2
               class="font-display text-[clamp(2rem,4vw,2.5rem)] font-semibold tracking-[-0.02em]"
@@ -831,28 +813,56 @@
               Get In Touch
             </h2>
 
-            <p
-              class="font-body text-[clamp(.9rem,1rem,1.1rem)] tracking-[-0.02em] text-ink-soft text-balance"
-            >
+            <p class="font-body text-base tracking-[-0.02em] text-ink-soft text-balance">
               Have a project in mind? Let's talk.
             </p>
           </div>
-          <div
-            class="contact-grid grid grid-cols-1 min-[970px]:grid-cols-12 gap-12 pt-12 border-t border-line"
-          >
+          <div class="border-t border-line pt-8">
+            <ul class="grid gap-4 md:grid-cols-2">
+              <li>
+                <a
+                  href="https://wa.me/201221121083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="h-full bg-accent text-accent-contrast flex items-center gap-4 rounded-[16px] px-5 py-4 transition duration-200 hover:shadow-card-hover active:scale-[0.98]"
+                >
+                  <svg aria-hidden="true" focusable="false" class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+                  <span class="min-w-0">
+                    <span class="block font-display text-lg font-semibold">Message me on WhatsApp</span>
+                    <span class="block text-sm">+20 122 112 1083</span>
+                  </span>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:contact.mohamedhatem@gmail.com"
+                  class="h-full border border-line-strong bg-surface-raised text-ink hover:border-accent flex items-center gap-4 rounded-[16px] px-5 py-4 transition duration-200 hover:shadow-card-hover active:scale-[0.98]"
+                >
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center"><svg aria-hidden="true" focusable="false" class="h-6 w-6" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg></span>
+                  <span class="min-w-0 [overflow-wrap:anywhere]">
+                    <span class="block font-display text-lg font-semibold">Send me an email</span>
+                    <span class="block text-sm text-ink-soft">contact.mohamedhatem@<wbr />gmail.com</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <p class="mt-4 text-sm text-ink-soft">
+              I'll usually reply within a day or two. Prefer to talk?
+              <a href="tel:+201221121083" class="whitespace-nowrap font-medium text-ink underline underline-offset-4">Call me</a>
+            </p>
+
             <form
               action="https://formspree.io/f/maqrgpwe"
-              class="min-[970px]:col-span-7 space-y-7"
+              class="mt-12 grid gap-6 md:grid-cols-2"
               method="POST"
             >
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+              <h3 class="font-display text-xl font-semibold text-ink md:col-span-2">
+                Or send a message here
+              </h3>
               <div>
-                <label
-                  class="font-display text-sm font-medium text-ink block mb-2"
-                  for="name"
-                >
-                  Name
-                </label>
+                <label class="mb-2 block font-display text-base font-medium text-ink" for="name">Name</label>
                 <input
                   type="text"
                   autocomplete="name"
@@ -860,16 +870,11 @@
                   name="name"
                   required
                   placeholder="Your name"
-                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-accent transition-colors"
+                  class="w-full rounded-[10px] border border-ink-faint/80 bg-surface-raised px-4 py-3 text-base text-ink placeholder:text-ink-faint transition-colors focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent"
                 />
               </div>
               <div>
-                <label
-                  class="font-display text-sm font-medium text-ink block mb-2"
-                  for="email"
-                >
-                  Email
-                </label>
+                <label class="mb-2 block font-display text-base font-medium text-ink" for="email">Email</label>
                 <input
                   autocomplete="email"
                   type="email"
@@ -877,16 +882,11 @@
                   name="email"
                   required
                   placeholder="you@example.com"
-                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-accent transition-colors"
+                  class="w-full rounded-[10px] border border-ink-faint/80 bg-surface-raised px-4 py-3 text-base text-ink placeholder:text-ink-faint transition-colors focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent"
                 />
               </div>
-              <div>
-                <label
-                  for="message"
-                  class="font-display text-sm font-medium text-ink block mb-1"
-                >
-                  Message
-                </label>
+              <div class="md:col-span-2">
+                <label class="mb-2 block font-display text-base font-medium text-ink" for="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
@@ -894,107 +894,20 @@
                   required
                   rows="5"
                   placeholder="Tell me a bit about your project..."
-                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-accent transition-colors resize-none"
+                  class="w-full rounded-[10px] border border-ink-faint/80 bg-surface-raised px-4 py-3 text-base text-ink placeholder:text-ink-faint transition-colors focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent resize-y"
                 ></textarea>
               </div>
-              <button
-                type="submit"
-                class="disabled:cursor-wait disabled:opacity-60 group inline-flex items-center gap-2 bg-accent text-accent-contrast font-display font-medium px-8 py-4 rounded-full cursor-pointer transition duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95"
-              >
-                Send Message
-                <svg aria-hidden="true" focusable="false" class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
-              </button>
-              <p id="form-status" role="status" class="text-xs text-ink-faint font-mono">
-                I'll usually reply within a day or two.
-              </p>
-            </form>
-            <div
-              class="min-[970px]:col-span-5 min-[970px]:pl-10 border-t min-[970px]:border-t-0 min-[970px]:border-l border-line pt-10 min-[970px]:pt-0 space-y-9"
-            >
-              <div>
-                <h3
-                  class="font-display text-base font-semibold text-ink mb-5"
+              <div class="md:col-span-2">
+                <button
+                  type="submit"
+                  class="disabled:cursor-wait disabled:opacity-60 group inline-flex w-full items-center justify-center gap-2 sm:w-auto bg-accent text-accent-contrast font-display font-medium px-8 py-4 rounded-full cursor-pointer transition duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95"
                 >
-                  Contact Info
-                </h3>
+                  Send Message
+                  <svg aria-hidden="true" focusable="false" class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+                </button>
+                <p id="form-status" role="status" class="mt-3 text-sm text-ink-faint"></p>
               </div>
-              <ul class="space-y-4">
-                <li>
-                  <a
-                    href="mailto:contact.mohamedhatem@gmail.com"
-                    class="group flex [overflow-wrap:anywhere] items-center gap-3 text-ink-soft hover:text-ink transition-colors"
-                  >
-                    <span
-                      class="w-9 h-9 rounded-full border border-line-strong flex items-center justify-center shrink-0 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
-                    >
-                      <svg aria-hidden="true" focusable="false" class="w-4 h-4" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
-                    </span>
-                    <span class="min-w-0">contact.mohamedhatem@<wbr />gmail.com</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="tel:+201221121083"
-                    class="group flex items-center gap-3 text-ink-soft hover:text-ink transition-colors"
-                  >
-                    <span
-                      class="w-9 h-9 rounded-full border border-line-strong flex items-center justify-center shrink-0 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
-                    >
-                      <svg aria-hidden="true" focusable="false" class="w-4 h-4" viewBox="0 0 256 256" fill="currentColor"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg>
-                    </span>
-                    +20 122 112 1083
-                  </a>
-                </li>
-                <li class="flex items-center gap-3 text-ink-soft">
-                  <span
-                    class="w-9 h-9 rounded-full border border-line-strong flex items-center justify-center shrink-0"
-                  >
-                    <svg aria-hidden="true" focusable="false" class="w-4 h-4" viewBox="0 0 256 256" fill="currentColor"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg>
-                  </span>
-                  Alexandria, Egypt
-                </li>
-              </ul>
-              <div>
-                <div>
-                  <h3
-                    class="font-display text-base font-semibold text-ink mt-12 mb-5"
-                  >
-                    Find Me Online
-                  </h3>
-                </div>
-                <div class="flex items-center gap-3">
-                  <a
-                    href="https://github.com/mo7amedxv"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    class="social-link"
-                  >
-                    <svg aria-hidden="true" focusable="false" class="h-[18px] w-[18px]" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>
-                  </a>
-
-                  <a
-                    href="https://www.linkedin.com/in/mohamed-hatem-webdev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    class="social-link"
-                  >
-                    <svg aria-hidden="true" focusable="false" class="h-[18px] w-[18px]" viewBox="0 0 256 256" fill="currentColor"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></svg>
-                  </a>
-
-                  <a
-                    href="https://www.instagram.com/mohamed.webdev/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    class="social-link"
-                  >
-                    <svg aria-hidden="true" focusable="false" class="h-[18px] w-[18px]" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
+            </form>
           </div>
         </div>
       </section>

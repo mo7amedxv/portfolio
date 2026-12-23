@@ -222,12 +222,6 @@ html[data-theme="light"] .icon-sun {
   background: var(--text-primary);
   color: var(--bg);
 }
-@media screen and (max-width: 375px) {
-  .cta {
-    width: 100%;
-  }
-}
-
 /* Keyboard users get a clear ring wherever mouse users get a hover */
 @layer base {
   main :where(a, button):focus-visible {
@@ -353,10 +347,72 @@ main .btn-fill {
 }
 
 .hero-photo {
-  width: min(240px, 70%);
-  justify-self: center;
+  width: min(100%, 26rem);
+  justify-self: start;
 }
 .hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  user-select: none;
+}
+@media (min-width: 768px) {
+  .hero-photo { width: 100%; justify-self: end; }
+  .hero-photo img { aspect-ratio: 4 / 5; }
+}
+@media (min-width: 1024px) {
+  .hero-photo { width: 340px; }
+}
+
+/* Scroll-down hint: a word over a thin line with a light running down it */
+.scroll-hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 1rem;
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+  transition: color 0.2s;
+}
+.scroll-hint:hover { color: var(--text-primary); }
+.scroll-hint-line {
+  position: relative;
+  width: 1px;
+  height: 3rem;
+  overflow: hidden;
+  background: var(--border-strong);
+}
+.scroll-hint-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--text-primary));
+  animation: scroll-line 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (min-width: 768px) {
+  .scroll-hint { display: flex; }
+}
+@keyframes scroll-line {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint-line::after { animation: none; }
+}
+
+/* About photo: black and white, colour on hover (or tap) */
+.about-photo { cursor: pointer; }
+.about-photo img {
   display: block;
   width: 100%;
   height: auto;
@@ -365,10 +421,92 @@ main .btn-fill {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-elevated);
-  user-select: none;
+  filter: grayscale(1);
+  transition: filter 0.4s var(--ease);
 }
-@media (min-width: 1024px) {
-  .hero-photo { width: 340px; justify-self: end; }
+.about-photo:hover img { filter: grayscale(0); }
+@media (prefers-reduced-motion: reduce) {
+  .about-photo img { transition: none; }
+}
+
+/* Phones: full-height menu panel under the header */
+@media (max-width: 767.98px) {
+  html.menu-open { overflow: hidden; }
+  #navLinks {
+    position: absolute;
+    top: 60px;
+    inset-inline: 0;
+    z-index: 40;
+    height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    background: var(--bg);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity 0.2s, translate 0.2s, visibility 0s 0.2s;
+  }
+  #navLinks.show {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    transition: opacity 0.2s, translate 0.2s;
+  }
+  #navLinks a:not(.nav-cta) {
+    flex-shrink: 0;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  #navLinks a.active-link {
+    color: var(--text-primary);
+    text-decoration: underline 1px var(--accent);
+    text-underline-offset: 8px;
+  }
+  #navLinks .nav-cta {
+    flex-shrink: 0;
+    min-height: 3rem;
+    margin-top: auto;
+  }
+  #navLinks a:nth-last-child(2) { margin-bottom: 1.5rem; }
+}
+
+/* Phones without JavaScript: the links sit in the header, always visible */
+@media (scripting: none) and (max-width: 767.98px) {
+  .topbar { position: static; height: auto; }
+  .topbar-inner { flex-wrap: wrap; height: auto; padding-block: 0.625rem; }
+  #navLinks {
+    position: static;
+    order: 1;
+    width: 100%;
+    height: auto;
+    flex-flow: row wrap;
+    column-gap: 1.25rem;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+  }
+  #navLinks a:not(.nav-cta) {
+    width: auto;
+    padding-block: 0.5rem;
+    border: 0;
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+  #navLinks .nav-cta,
+  #navToggle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #navLinks,
+  #navLinks.show { transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
