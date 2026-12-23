@@ -172,7 +172,6 @@
           >
         </nav>
         <div class="nav-right flex items-center gap-3">
-        
           <button
             class="theme-toggle flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line bg-surface-raised text-ink transition-colors duration-200 hover:border-line-strong"
             id="themeToggle"
@@ -310,178 +309,232 @@
             </p>
           </div>
 
-          <div class="projects-grid grid gap-8 md:gap-0">
-            <div
-              class="project group flex flex-wrap items-center justify-between gap-4 rounded-md border-t-0 transition-colors duration-200 md:relative md:overflow-hidden md:px-4 md:py-9 md:bg-transparent md:rounded-none md:border-t md:border-line md:shadow-none md:hover:bg-surface-raised-secondary"
-              data-preview-image="images/elkaeron.avif"
-              data-preview-alt="Screenshot of the elKaeron website"
+          <div class="projects-grid grid gap-14">
+            <article
+              class="project grid items-center gap-6 border-t border-line pt-10 md:grid-cols-2 md:gap-12"
             >
-              <span
-                class="pointer-events-none absolute left-0 top-1/2 hidden h-8 w-[2px] -translate-y-1/2 scale-y-0 bg-ink-soft transition-transform duration-300 ease-out group-hover:scale-y-100 md:block"
-                aria-hidden="true"
-              ></span>
-
-              <div
-                class="image-container w-full overflow-hidden border border-line bg-surface-raised shadow-[0_4px_16px_-4px_rgba(0,0,0,0.15)] md:hidden"
+              <a
+                href="https://mo7amedxv.github.io/elkaeron/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block overflow-hidden rounded-md border border-line"
               >
-                <img
-                  src="images/elkaeron.avif"
-                  alt="Preview of the elKaeron website"
-                  class="block w-full object-contain transition-all duration-500"
-                  loading="lazy"
-                />
-              </div>
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/projects/elkaeron-fit-check-720.avif   720w,
+                      images/projects/elkaeron-fit-check-1440.avif 1440w
+                    "
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                  />
+                  <img
+                    src="images/projects/elkaeron-fit-check-720.webp"
+                    srcset="
+                      images/projects/elkaeron-fit-check-720.webp   720w,
+                      images/projects/elkaeron-fit-check-1440.webp 1440w
+                    "
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    width="720"
+                    height="450"
+                    loading="lazy"
+                    alt="elKaeron compatibility check showing results for an example PC build"
+                    class="block h-auto w-full"
+                  />
+                </picture>
+              </a>
 
-              <div class="info-container md:pl-4">
+              <div>
                 <h3
-                  class="font-display text-[clamp(1.3rem,1.7vw,2.3rem)] font-medium leading-none tracking-[-0.03em]"
+                  class="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-medium leading-tight tracking-[-0.03em]"
                 >
-                  PcBenchPro • elKaeron
+                  elKaeron: PC parts compatibility checker
                 </h3>
-
                 <p
-                  class="mt-2 w-full font-body text-sm leading-relaxed text-ink-soft md:hidden"
+                  class="mt-3 font-body text-base leading-relaxed text-ink-soft"
                 >
-                  Bilingual (Arabic/English) landing page for a PC-building
-                  concept, with animated sections, a theme switcher, and an FAQ
-                  accordion, all in vanilla JS.
+                  Picking parts that don’t fit together is an expensive mistake.
+                  You enter your parts’ specs, and it checks sockets, memory,
+                  sizes and power, then lists what it couldn’t check. Works in
+                  Arabic and English.
                 </p>
-
-                <div class="mt-4 flex w-full flex-wrap gap-2">
-                  <span
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  <li
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
                   >
                     HTML
-                  </span>
-
-                  <span
+                  </li>
+                  <li
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
                   >
                     CSS
-                  </span>
-
-                  <span
+                  </li>
+                  <li
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
                   >
                     JavaScript
-                  </span>
+                  </li>
+                </ul>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href="https://mo7amedxv.github.io/elkaeron/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition-colors duration-200 border-ink bg-ink text-surface-raised hover:opacity-85"
+                  >
+                    <span>View live site</span>
+                    <svg
+                      aria-hidden="true"
+                      class="h-4 w-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"
+                      ></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com/mo7amedxv/elkaeron"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition-colors duration-200 border-line hover:border-ink"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="h-4 w-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"
+                      ></path>
+                    </svg>
+                    <span>View code</span>
+                  </a>
                 </div>
               </div>
+            </article>
 
-              <div class="actions flex items-center gap-5">
-                <a
-                  href="https://mo7amedxv.github.io/elkaeron/"
-                  class="group/link flex items-center text-sm transition-transform duration-150 active:scale-95 p-2 -m-2 md:m-0 md:rounded-full md:border md:border-line md:px-4 md:py-3 md:transition-all md:duration-200 md:hover:border-ink md:hover:bg-ink md:hover:text-surface-raised"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span
-                    class="relative after:absolute after:bottom-[-2px] after:left-0 after:h-[1px] after:w-[25%] after:bg-current after:content-[''] after:transition-all after:duration-300 group-hover/link:after:w-full md:after:hidden project-link-text"
-                  >
-                    View Live Project
-                  </span>
-
-                  <svg
-                    class="ml-1 h-5 w-4 transition-transform duration-300 ease-out group-hover/link:translate-x-[1px] group-hover/link:-translate-y-[1px]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            <div
-              class="project group flex flex-wrap items-center justify-between gap-4 rounded-md border-t-0 transition-colors duration-200 md:relative md:overflow-hidden md:px-4 md:py-9 md:bg-transparent md:rounded-none md:border-t md:border-line md:shadow-none md:hover:bg-surface-raised-secondary"
-              data-preview-image="images/jadwaly.avif"
-              data-preview-alt="Screenshot of the Jadwaly website"
+            <article
+              class="project grid items-center gap-6 border-t border-line pt-10 md:grid-cols-2 md:gap-12"
             >
-              <span
-                class="pointer-events-none absolute left-0 top-1/2 hidden h-8 w-[2px] -translate-y-1/2 scale-y-0 bg-ink-soft transition-transform duration-300 ease-out group-hover:scale-y-100 md:block"
-                aria-hidden="true"
-              ></span>
-
-              <div
-                class="image-container w-full overflow-hidden border border-line bg-surface-raised shadow-[0_4px_16px_-4px_rgba(0,0,0,0.15)] md:hidden"
+              <a
+                href="https://mo7amedxv.github.io/jadwaly/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block overflow-hidden rounded-md border border-line md:order-2"
               >
-                <img
-                  src="images/jadwaly.avif"
-                  alt="Preview of the Jadwaly website"
-                  class="block w-full object-contain transition-all duration-500"
-                  loading="lazy"
-                />
-              </div>
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/projects/jadwaly-storefront-720.avif   720w,
+                      images/projects/jadwaly-storefront-1440.avif 1440w
+                    "
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                  />
+                  <img
+                    src="images/projects/jadwaly-storefront-720.webp"
+                    srcset="
+                      images/projects/jadwaly-storefront-720.webp   720w,
+                      images/projects/jadwaly-storefront-1440.webp 1440w
+                    "
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    width="720"
+                    height="450"
+                    loading="lazy"
+                    alt="Jadwaly Arabic storefront home page"
+                    class="block h-auto w-full"
+                  />
+                </picture>
+              </a>
 
-              <div class="info-container md:pl-4">
+              <div>
                 <h3
-                  class="font-display text-[clamp(1.3rem,1.7vw,2.3rem)] font-medium leading-none tracking-[-0.03em]"
+                  class="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-medium leading-tight tracking-[-0.03em]"
                 >
-                  Jadwaly • Nursery Management
+                  Jadwaly: Online store for nursery files and courses
                 </h3>
-
                 <p
-                  class="mt-2 w-full font-body text-sm leading-relaxed text-ink-soft md:hidden"
+                  class="mt-3 font-body text-base leading-relaxed text-ink-soft"
                 >
-                  Landing page selling PDF resources and training courses for
-                  nursery teachers, with a WhatsApp checkout flow, built in
-                  Arabic.
+                  An Arabic store for nursery owners and teachers in Egypt.
+                  Customers order, pay with Vodafone Cash, and get their
+                  download link once an admin confirms the transfer.
                 </p>
-
-                <div class="mt-4 flex w-full flex-wrap gap-2">
-                  <span
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  <li
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
                   >
                     HTML
-                  </span>
-
-                  <span
+                  </li>
+                  <li
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
                   >
                     CSS
-                  </span>
-
-                  <span
+                  </li>
+                  <li
                     class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
                   >
                     JavaScript
-                  </span>
+                  </li>
+                  <li
+                    class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
+                  >
+                    Supabase
+                  </li>
+                  <li
+                    class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-ink-soft"
+                  >
+                    Arabic RTL
+                  </li>
+                </ul>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href="https://mo7amedxv.github.io/jadwaly/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition-colors duration-200 border-ink bg-ink text-surface-raised hover:opacity-85"
+                  >
+                    <span>View live site</span>
+                    <svg
+                      aria-hidden="true"
+                      class="h-4 w-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"
+                      ></path>
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com/mo7amedxv/jadwaly"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition-colors duration-200 border-line hover:border-ink"
+                  >
+                    <svg
+                    class="h-4 w-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"
+                      ></path>
+                    </svg>
+                    <span>View code</span>
+                  </a>
                 </div>
               </div>
-
-              <div class="actions flex items-center gap-5">
-                <a
-                  href="https://mo7amedxv.github.io/jadwaly-shaima/"
-                  class="group/link flex items-center text-sm transition-transform duration-150 active:scale-95 p-2 -m-2 md:m-0 md:rounded-full md:border md:border-line md:px-4 md:py-3 md:transition-all md:duration-200 md:hover:border-ink md:hover:bg-ink md:hover:text-surface-raised"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span
-                    class="relative after:absolute after:bottom-[-2px] after:left-0 after:h-[1px] after:w-[25%] after:bg-current after:content-[''] after:transition-all after:duration-300 group-hover/link:after:w-full md:after:hidden project-link-text"
-                  >
-                    View Live Project
-                  </span>
-
-                  <svg
-                    class="ml-1 h-5 w-4 transition-transform duration-300 ease-out group-hover/link:translate-x-[1px] group-hover/link:-translate-y-[1px]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
+            </article>
           </div>
         </div>
 
