@@ -352,16 +352,24 @@ main .btn-fill {
   mask-image: radial-gradient(ellipse at 75% 45%, #000, transparent 68%);
 }
 
-.hero-art { height: auto; }
-.hero-art .a-device { filter: drop-shadow(0 12px 18px var(--shadow)); }
-.hero-art .a-frame { fill: var(--bg-elevated); stroke: var(--border-strong); stroke-width: 1.5; }
-.hero-art .a-card { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
-.hero-art .a-rule { stroke: var(--border); stroke-width: 1.5; }
-.hero-art .a-line { fill: var(--border-strong); }
-.hero-art .a-strong { fill: var(--text-primary); }
-.hero-art .a-accent { fill: var(--accent); }
-.hero-art .a-tint { fill: var(--border-strong); }
-.hero-art .a-mono { stroke: var(--text-primary); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.hero-photo {
+  width: min(240px, 70%);
+  justify-self: center;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  user-select: none;
+}
+@media (min-width: 1024px) {
+  .hero-photo { width: 340px; justify-self: end; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
