@@ -387,3 +387,41 @@ main .btn-fill {
   --accent: var(--text-primary);
   --accent-contrast: var(--bg);
 }
+
+/* About: a full-width masthead over one centred reading column */
+.ed-masthead { container-type: inline-size; border-bottom: 1px solid var(--border-strong); }
+.ed-masthead h2 {
+  margin-left: -0.03em;
+  padding-bottom: 0.12em;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 400;
+  font-size: 38.5cqw;
+  line-height: 0.76;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.ed-story { max-width: 58rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) 0; }
+.ed-lead {
+  text-wrap: pretty;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+.ed-body { max-width: 40rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); line-height: 1.85; color: var(--text-secondary); }
+.ed-body p + p { margin-top: 1.5em; }
+.ed-meta { border-block: 1px solid var(--border); }
+.ed-meta div { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+.ed-meta div + div { border-top: 1px solid var(--border); }
+.ed-meta dt { font-size: 0.8125rem; color: var(--text-secondary); }
+.ed-meta dd { font-family: "Space Grotesk", sans-serif; font-weight: 500; color: var(--text-primary); }
+@media (min-width: 768px) {
+  .ed-lead { text-align: center; text-wrap: balance; }
+  .ed-meta { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .ed-meta div { display: block; padding: 1.5rem 1rem; }
+  .ed-meta div + div { border-top: 0; border-left: 1px solid var(--border); }
+  .ed-meta dd { margin-top: 0.35rem; font-size: 1.125rem; }
+}
