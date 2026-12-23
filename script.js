@@ -185,3 +185,28 @@ document.querySelectorAll(".project-link-text").forEach((el) => {
     setTimeout(() => el.classList.remove("tap-active"), 300);
   });
 });
+
+// Hover effects that need the cursor position. Mouse and trackpad only.
+(function () {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Hybrid laptops can also be touched, so ignore touch pointers.
+  function onPointer(element, type, handler) {
+    element.addEventListener(type, (e) => {
+      if (e.pointerType !== "touch") handler(e);
+    });
+  }
+
+  // Fill starts where the cursor enters and drains towards where it leaves
+  document.querySelectorAll(".btn-fill").forEach((button) => {
+    function setOrigin(e) {
+      const box = button.getBoundingClientRect();
+      button.style.setProperty("--x", `${e.clientX - box.left}px`);
+      button.style.setProperty("--y", `${e.clientY - box.top}px`);
+    }
+    onPointer(button, "pointerenter", setOrigin);
+    onPointer(button, "pointerleave", setOrigin);
+  });
+
+})();
