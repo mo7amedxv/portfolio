@@ -50,7 +50,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%230a0a0a%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2268%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2256%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EM%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232f3e5c%22/%3E%3Cpath%20d%3D%22M11%2045V19l9%2012%209-12v26M37%2019v26M53%2019v26M37%2032h16%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"
     />
 
     <style>
@@ -131,6 +131,7 @@
     <link rel="stylesheet" href="dist/output.css" />
   </head>
   <body class="bg-surface font-body text-ink">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header
       class="topbar h-[60px] sticky top-0 z-50 border-b border-line backdrop-blur-md"
     >
@@ -183,7 +184,7 @@
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.75"
             >
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
@@ -192,7 +193,7 @@
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.75"
             >
               <circle cx="12" cy="12" r="4" />
               <path
@@ -203,7 +204,7 @@
           <button
             id="navToggle"
             aria-expanded="false"
-            aria-controls="mobileMenu"
+            aria-controls="navLinks"
             aria-label="Toggle navigation menu"
             class="group relative flex h-[38px] w-[38px] items-center justify-center rounded-md border border-line bg-surface-raised md:hidden"
           >
@@ -220,34 +221,31 @@
         </div>
       </div>
     </header>
-    <main>
+    <main id="main-content">
       <section
         id="home"
         class="relative flex min-h-[calc(100svh-60px)] items-center overflow-hidden py-16 md:py-24"
       >
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none font-display text-[clamp(14rem,22vw,26rem)] font-bold leading-none text-ink opacity-[0.06] md:block"
-          >MH</span
-        >
+        <div class="hero-grid-bg" aria-hidden="true"></div>
         <div
-          class="hero-inner container relative mx-auto w-full max-w-container py-0 px-8"
+          class="hero-inner container relative mx-auto grid w-full max-w-container items-center gap-12 py-0 px-8 lg:grid-cols-[1.1fr_0.9fr]"
         >
+<div class="min-w-0">
           <div
             class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface-raised px-4 py-1.5 text-sm text-ink-soft"
           >
             <span class="relative flex h-2 w-2">
               <span
-                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink opacity-40"
+                class="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-accent opacity-40"
               ></span>
               <span
-                class="relative inline-flex h-2 w-2 rounded-full bg-ink-soft"
+                class="relative inline-flex h-2 w-2 rounded-full bg-accent"
               ></span>
             </span>
             Available for freelance work
           </div>
           <h1
-            class="mb-3 font-display text-[clamp(2.6rem,7vw,4.75rem)] font-bold leading-[1.05] tracking-tight"
+            class="mb-3 font-display text-[clamp(2.6rem,7vw,4.25rem)] font-bold leading-[1.05] tracking-tight"
           >
             Mohamed Hatem
           </h1>
@@ -267,22 +265,27 @@
           <div class="flex flex-wrap gap-4">
             <a
               href="#projects"
-              class="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast transition-all duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95 cta-primary cta"
+              class="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast transition-all duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95 cta-primary cta"
             >
               View Projects
             </a>
             <a
-              href="#contact"
-              class="inline-flex items-center gap-2 rounded-md border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-ink hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95 cta cta-secondary btn-fill"
+              href="https://wa.me/201221121083"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get in Touch on WhatsApp (opens in a new tab)"
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-accent hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95 cta cta-secondary btn-fill"
             >
               Get in Touch
             </a>
           </div>
         </div>
+<svg class="hero-art hidden w-full max-w-[520px] justify-self-center sm:block" viewBox="0 0 520 400" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="heroWash" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--text-primary);stop-opacity:.09"/><stop offset="1" style="stop-color:var(--text-primary);stop-opacity:.02"/></linearGradient></defs><g class="a-device"><rect class="a-frame" x="24" y="24" width="420" height="286" rx="14"/><path class="a-rule" d="M24 56H444"/><circle class="a-line" cx="42" cy="40" r="3"/><circle class="a-line" cx="53" cy="40" r="3"/><circle class="a-line" cx="64" cy="40" r="3"/><rect class="a-wash" fill="url(#heroWash)" x="44" y="74" width="380" height="118" rx="10"/><path class="a-mono" transform="translate(68 110) scale(1.4)" d="M0 32V0L14 18L28 0V32M40 0V32M62 0V32M40 16H62"/><rect class="a-strong" x="188" y="112" width="150" height="10" rx="3"/><rect class="a-line" x="188" y="134" width="200" height="6" rx="3"/><rect class="a-line" x="188" y="148" width="170" height="6" rx="3"/><rect class="a-accent" x="188" y="166" width="66" height="14" rx="7"/><rect class="a-card" x="44" y="210" width="118" height="78" rx="8"/><rect class="a-tint" x="54" y="220" width="14" height="14" rx="4"/><rect class="a-line" x="54" y="272" width="64.9" height="5" rx="2"/><rect class="a-card" x="175" y="210" width="118" height="78" rx="8"/><rect class="a-tint" x="185" y="220" width="14" height="14" rx="4"/><rect class="a-line" x="185" y="272" width="64.9" height="5" rx="2"/><rect class="a-card" x="306" y="210" width="118" height="78" rx="8"/><rect class="a-tint" x="316" y="220" width="14" height="14" rx="4"/><rect class="a-line" x="316" y="272" width="64.9" height="5" rx="2"/></g><g class="a-device"><rect class="a-frame" x="284" y="128" width="156" height="226" rx="14"/><rect class="a-wash" fill="url(#heroWash)" x="298" y="146" width="128" height="66" rx="8"/><path class="a-mono" transform="translate(338 165) scale(0.9)" d="M0 32V0L14 18L28 0V32M40 0V32M62 0V32M40 16H62"/><rect class="a-card" x="298" y="224" width="60" height="52" rx="8"/><rect class="a-tint" x="308" y="234" width="14" height="14" rx="4"/><rect class="a-line" x="308" y="260" width="33.0" height="5" rx="2"/><rect class="a-card" x="366" y="224" width="60" height="52" rx="8"/><rect class="a-tint" x="376" y="234" width="14" height="14" rx="4"/><rect class="a-line" x="376" y="260" width="33.0" height="5" rx="2"/><rect class="a-card" x="298" y="284" width="128" height="52" rx="8"/><rect class="a-tint" x="308" y="294" width="14" height="14" rx="4"/><rect class="a-line" x="308" y="320" width="70.4" height="5" rx="2"/></g><g class="a-device"><rect class="a-frame" x="406" y="190" width="90" height="186" rx="18"/><rect class="a-line" x="435" y="198" width="32" height="5" rx="2"/><rect class="a-wash" fill="url(#heroWash)" x="416" y="214" width="70" height="44" rx="7"/><path class="a-mono" transform="translate(435 226) scale(0.55)" d="M0 32V0L14 18L28 0V32M40 0V32M62 0V32M40 16H62"/><rect class="a-card" x="416" y="266" width="70" height="30" rx="8"/><rect class="a-tint" x="426" y="276" width="14" height="14" rx="4"/><rect class="a-line" x="426" y="280" width="38.5" height="5" rx="2"/><rect class="a-card" x="416" y="302" width="70" height="30" rx="8"/><rect class="a-tint" x="426" y="312" width="14" height="14" rx="4"/><rect class="a-line" x="426" y="316" width="38.5" height="5" rx="2"/><rect class="a-card" x="416" y="338" width="70" height="26" rx="8"/><rect class="a-tint" x="426" y="348" width="14" height="14" rx="4"/><rect class="a-line" x="426" y="348" width="38.5" height="5" rx="2"/></g></svg>
+</div>
       </section>
       <section
         id="projects"
-        class="projects relative overflow-hidden bg-surface-raised py-16 md:py-24"
+        class="projects relative overflow-hidden border-y border-line bg-surface-raised py-16 md:py-24"
       >
         <div
           class="projects-inner container mx-auto w-full max-w-container px-8"
@@ -318,7 +321,7 @@
                 href="https://mo7amedxv.github.io/elkaeron/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="reveal group relative block overflow-hidden rounded-md border border-line transition duration-200 ease-(--ease) hover:border-line-strong hover:shadow-card-hover"
+                class="reveal group relative block overflow-hidden rounded-lg border border-line shadow-card transition duration-200 ease-(--ease) hover:border-line-strong hover:shadow-card-hover"
               >
                 <picture>
                   <source
@@ -403,7 +406,7 @@
                     href="https://mo7amedxv.github.io/elkaeron/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-ink bg-ink text-surface-raised hover:opacity-85 hover:shadow-card-hover active:scale-95"
+                    class="group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-accent bg-accent text-accent-contrast hover:opacity-90 hover:shadow-card-hover active:scale-95"
                   >
                     <span>View live site</span>
                     <svg
@@ -422,7 +425,7 @@
                     href="https://github.com/mo7amedxv/elkaeron"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn-fill group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-line hover:border-ink hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95"
+                    class="btn-fill group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-line hover:border-accent hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95"
                   >
                     <svg
                       aria-hidden="true"
@@ -448,7 +451,7 @@
                 href="https://mo7amedxv.github.io/jadwaly/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="reveal group relative block overflow-hidden rounded-md border border-line transition duration-200 ease-(--ease) hover:border-line-strong hover:shadow-card-hover md:order-2"
+                class="reveal group relative block overflow-hidden rounded-lg border border-line shadow-card transition duration-200 ease-(--ease) hover:border-line-strong hover:shadow-card-hover md:order-2"
               >
                 <picture>
                   <source
@@ -542,7 +545,7 @@
                     href="https://mo7amedxv.github.io/jadwaly/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-ink bg-ink text-surface-raised hover:opacity-85 hover:shadow-card-hover active:scale-95"
+                    class="group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-accent bg-accent text-accent-contrast hover:opacity-90 hover:shadow-card-hover active:scale-95"
                   >
                     <span>View live site</span>
                     <svg
@@ -561,7 +564,7 @@
                     href="https://github.com/mo7amedxv/jadwaly"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn-fill group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-line hover:border-ink hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95"
+                    class="btn-fill group inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm transition duration-200 ease-(--ease) border-line hover:border-accent hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95"
                   >
                     <svg
                     class="h-4 w-4"
@@ -655,7 +658,7 @@
           </div>
         </div>
       </section>
-      <section id="skills" class="skills bg-surface-raised py-16 md:py-24">
+      <section id="skills" class="skills border-y border-line bg-surface-raised py-16 md:py-24">
         <div class="max-w-container container mx-auto w-full px-8">
           <div
             class="section-head relative isolate mb-10 max-w-[640px] md:mb-16"
@@ -684,15 +687,15 @@
             class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3 md:grid-cols-3 md:gap-4"
           >
             <li
-              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface-raised-secondary p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.18)]"
+              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-6 shadow-card transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-card-hover"
             >
               <span
-                class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-all duration-300 ease-out group-hover:scale-105 group-hover:text-ink"
+                class="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface-raised text-ink-soft transition-all duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 640 640"
-                  class="w-7 h-7"
+                  class="w-6 h-6"
                 >
                   <path
                     d="M128 96L162.9 491.8L319.5 544L477.1 491.8L512 96L128 96zM436.2 223.9L252.4 223.9L256.5 273.3L432.1 273.3L418.5 421.7L320.6 448.7L320.6 449L319.5 449L220.8 421.7L214.8 345.9L262.5 345.9L266 384L319.5 398.5L373.2 384L379.2 321.8L212.3 321.8L199.5 176.2L440.6 176.2L436.2 223.9z"
@@ -711,15 +714,15 @@
             </li>
 
             <li
-              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface-raised-secondary p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.18)]"
+              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-6 shadow-card transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-card-hover"
             >
               <span
-                class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-all duration-300 ease-out group-hover:scale-105 group-hover:text-ink"
+                class="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface-raised text-ink-soft transition-all duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 640 640"
-                  class="w-7 h-7"
+                  class="w-6 h-6"
                 >
                   <path
                     d="M128 96L162.9 491.8L320 544L477.1 491.8L512 96L128 96zM441.1 176L436.3 223.3L321 272.6L320.7 272.7L432.2 272.7L419.4 419.3L321.2 448L222.4 418.8L216 344.9L264.9 344.9L268.1 383.2L320.7 396.5L375.4 381.1L379.1 319.5L212.8 319L212.8 318.9L212.6 319L209 272.7L321.1 226L327.6 223.3L204.7 223.3L198.9 176L441.1 176z"
@@ -737,10 +740,10 @@
             </li>
 
             <li
-              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface-raised-secondary p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.18)]"
+              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-6 shadow-card transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-card-hover"
             >
               <span
-                class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-all duration-300 ease-out group-hover:scale-105 group-hover:text-ink"
+                class="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface-raised text-ink-soft transition-all duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -763,10 +766,10 @@
             </li>
 
             <li
-              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface-raised-secondary p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.18)]"
+              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-6 shadow-card transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-card-hover"
             >
               <span
-                class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-all duration-300 ease-out group-hover:scale-105 group-hover:text-ink"
+                class="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface-raised text-ink-soft transition-all duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -789,15 +792,15 @@
             </li>
 
             <li
-              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface-raised-secondary p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.18)]"
+              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-6 shadow-card transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-card-hover"
             >
               <span
-                class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-all duration-300 ease-out group-hover:scale-105 group-hover:text-ink"
+                class="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface-raised text-ink-soft transition-all duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 640 640"
-                  class="w-7 h-7"
+                  class="w-6 h-6"
                 >
                   <path
                     d="M535.6 300.1L340 104.5C334.6 99 327.2 96 319.6 96C312 96 304.6 99 299.2 104.4L258.5 145L310 196.5C337.1 187.4 362.7 213.3 353.4 240.2L403.1 289.9C437.3 278.1 464.3 320.9 438.6 346.6C412.1 373.1 368.4 343.7 382.6 309.3L336.3 263L336.3 384.9C361.6 397.4 358.6 426.7 345.4 439.9C339 446.3 330.2 450 321.1 450C312 450 303.3 446.4 296.8 439.9C279.2 422.3 285.7 393 308 383.9L308 260.9C287.2 252.4 283.4 230.2 289.4 215.9L238.6 165L104.5 299.1C99 304.6 96 311.9 96 319.5C96 327.1 99 334.5 104.5 339.9L300.1 535.6C305.5 541 312.8 544 320.5 544C328.2 544 335.5 541 340.9 535.6L535.6 340.9C541 335.5 544 328.1 544 320.5C544 312.9 541 305.5 535.6 300.1z"
@@ -809,21 +812,20 @@
                 Git
               </h3>
               <p class="mt-2 font-body text-sm text-ink-soft">
-                Commits that actually explain what changed, not just 'fix' or
-                'update.
+                Commits that actually explain what changed, not just 'fix' or 'update'.
               </p>
             </li>
 
             <li
-              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface-raised-secondary p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.18)]"
+              class="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-6 shadow-card transition-all duration-300 ease-out hover:border-line-strong motion-safe:hover:-translate-y-1 hover:shadow-card-hover"
             >
               <span
-                class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-all duration-300 ease-out group-hover:scale-105 group-hover:text-ink"
+                class="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface-raised text-ink-soft transition-all duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 640 640"
-                  class="w-7 h-7"
+                  class="w-6 h-6"
                 >
                   <path
                     d="M280.5 426.5C214.5 418.5 168 371 168 309.5C168 284.5 177 257.5 192 239.5C185.5 223 186.5 188 194 173.5C214 171 241 181.5 257 196C276 190 296 187 320.5 187C345 187 365 190 383 195.5C398.5 181.5 426 171 446 173.5C453 187 454 222 447.5 239C463.5 258 472 283.5 472 309.5C472 371 425.5 417.5 358.5 426C375.5 437 387 461 387 488.5L387 540.5C387 555.5 399.5 564 414.5 558C505 523.5 576 433 576 321C576 179.5 461 64 319.5 64C178 64 64 179.5 64 321C64 432 134.5 524 229.5 558.5C243 563.5 256 554.5 256 541L256 501C249 504 240 506 232 506C199 506 179.5 488 165.5 454.5C160 441 154 433 142.5 431.5C136.5 431 134.5 428.5 134.5 425.5C134.5 419.5 144.5 415 154.5 415C169 415 181.5 424 194.5 442.5C204.5 457 215 463.5 227.5 463.5C240 463.5 248 459 259.5 447.5C268 439 274.5 431.5 280.5 426.5z"
@@ -842,7 +844,7 @@
           </ul>
         </div>
       </section>
-      <section id="contact" class="contact py-16 min-[970px]:py-24">
+      <section id="contact" class="contact py-16 md:py-24">
         <div
           class="contact-inner container px-8 max-w-container mx-auto w-full"
         >
@@ -878,7 +880,7 @@
             >
               <div>
                 <label
-                  class="font-mono text-ink-soft block uppercase tracking-wider text-xs mb-2"
+                  class="font-display text-sm font-medium text-ink block mb-2"
                   for="name"
                 >
                   Name
@@ -890,12 +892,12 @@
                   name="name"
                   required
                   placeholder="Your name"
-                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-ink transition-colors"
+                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-accent transition-colors"
                 />
               </div>
               <div>
                 <label
-                  class="font-mono text-ink-soft block uppercase tracking-wider text-xs mb-2"
+                  class="font-display text-sm font-medium text-ink block mb-2"
                   for="email"
                 >
                   Email
@@ -907,13 +909,13 @@
                   name="email"
                   required
                   placeholder="you@example.com"
-                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-ink transition-colors"
+                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-accent transition-colors"
                 />
               </div>
               <div>
                 <label
                   for="message"
-                  class="font-mono text-ink-soft block uppercase tracking-wider text-xs mb-1"
+                  class="font-display text-sm font-medium text-ink block mb-1"
                 >
                   Message
                 </label>
@@ -924,12 +926,12 @@
                   required
                   rows="5"
                   placeholder="Tell me a bit about your project..."
-                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-ink transition-colors resize-none"
+                  class="w-full bg-transparent border-b border-line-strong py-3 text-lg placeholder:text-ink-faint focus:outline-none focus:border-accent transition-colors resize-none"
                 ></textarea>
               </div>
               <button
                 type="submit"
-                class="group inline-flex items-center gap-2 bg-accent text-accent-contrast font-display font-medium px-8 py-4 rounded-lg cursor-pointer transition duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95"
+                class="group inline-flex items-center gap-2 bg-accent text-accent-contrast font-display font-medium px-8 py-4 rounded-full cursor-pointer transition duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95"
               >
                 Send Message
                 <svg
@@ -937,7 +939,7 @@
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="1.75"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   class="w-4 h-4 transition-transform group-hover:translate-x-1"
@@ -955,7 +957,7 @@
             >
               <div>
                 <h3
-                  class="font-mono text-xs uppercase tracking-wider text-ink-soft mb-5"
+                  class="font-display text-base font-semibold text-ink mb-5"
                 >
                   Contact Info
                 </h3>
@@ -964,7 +966,7 @@
                 <li>
                   <a
                     href="mailto:contact.mohamedhatem@gmail.com"
-                    class="group flex break-all items-center gap-3 text-ink-soft hover:text-ink transition-colors"
+                    class="group flex [overflow-wrap:anywhere] items-center gap-3 text-ink-soft hover:text-ink transition-colors"
                   >
                     <span
                       class="w-9 h-9 rounded-full border border-line-strong flex items-center justify-center shrink-0 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-contrast"
@@ -974,7 +976,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="2"
+                        stroke-width="1.75"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         class="w-4 h-4"
@@ -983,7 +985,7 @@
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                       </svg>
                     </span>
-                    contact.mohamedhatem@gmail.com
+                    <span class="min-w-0">contact.mohamedhatem@<wbr />gmail.com</span>
                   </a>
                 </li>
                 <li>
@@ -999,7 +1001,7 @@
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="2"
+                        stroke-width="1.75"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         class="w-4 h-4"
@@ -1021,7 +1023,7 @@
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2"
+                      stroke-width="1.75"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       class="w-4 h-4"
@@ -1038,7 +1040,7 @@
               <div>
                 <div>
                   <h3
-                    class="font-mono text-xs uppercase tracking-wider text-ink-soft mt-12 mb-5"
+                    class="font-display text-base font-semibold text-ink mt-12 mb-5"
                   >
                     Find Me Online
                   </h3>
@@ -1049,14 +1051,14 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    class="w-9 h-9 rounded-full flex items-center justify-center transition hover:-translate-y-0.5 hover:opacity-80 text-ink motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                    class="social-link"
                   >
                     <svg
                       aria-hidden="true"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      class="w-[37.5px] h-[37.5px]"
+                      class="h-[18px] w-[18px]"
                     >
                       <path
                         d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.79-.25.79-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.53 10.53 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"
@@ -1069,14 +1071,14 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    class="w-9 h-9 rounded-full flex items-center justify-center transition hover:-translate-y-0.5 hover:opacity-80 bg-ink text-surface motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                    class="social-link"
                   >
                     <svg
                       aria-hidden="true"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      class="w-5 h-5"
+                      class="h-[18px] w-[18px]"
                     >
                       <path
                         d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
@@ -1089,14 +1091,14 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    class="w-9 h-9 rounded-full flex items-center justify-center transition hover:-translate-y-0.5 hover:opacity-80 bg-ink text-surface motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                    class="social-link"
                   >
                     <svg
                       aria-hidden="true"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      class="w-5 h-5"
+                      class="h-[18px] w-[18px]"
                     >
                       <path
                         d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"
@@ -1113,7 +1115,7 @@
     <footer class="footer-dark bg-surface py-16 md:py-24 text-ink">
       <div class="mx-auto max-w-container px-8">
         <div
-          class="grid gap-16 grid-cols-1 place-items-center text-center min-[500px]:place-items-stretch min-[500px]:text-left min-[980px]:grid-cols-[2fr_1fr_1fr]"
+          class="grid gap-16 grid-cols-1 place-items-center text-center min-[500px]:place-items-stretch min-[500px]:text-left min-[980px]:grid-cols-[2fr_1fr_1.5fr]"
         >
           <div>
             <h2 class="mb-5 font-display text-3xl font-semibold">
@@ -1133,14 +1135,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                class="w-9 h-9 rounded-full flex items-center justify-center transition hover:-translate-y-0.5 hover:opacity-80 text-ink motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                class="social-link"
               >
                 <svg
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  class="w-[37.5px] h-[37.5px]"
+                  class="h-[18px] w-[18px]"
                 >
                   <path
                     d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.79-.25.79-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.53 10.53 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"
@@ -1153,14 +1155,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                class="w-9 h-9 rounded-full flex items-center justify-center transition hover:-translate-y-0.5 hover:opacity-80 bg-ink text-surface motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                class="social-link"
               >
                 <svg
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  class="w-5 h-5"
+                  class="h-[18px] w-[18px]"
                 >
                   <path
                     d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
@@ -1173,14 +1175,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                class="w-9 h-9 rounded-full flex items-center justify-center transition hover:-translate-y-0.5 hover:opacity-80 bg-ink text-surface motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                class="social-link"
               >
                 <svg
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  class="w-5 h-5"
+                  class="h-[18px] w-[18px]"
                 >
                   <path
                     d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"
@@ -1191,7 +1193,7 @@
           </div>
           <div>
             <span
-              class="mb-6 block font-mono text-xs uppercase tracking-[0.2em] text-ink-soft"
+              class="mb-6 block font-display text-base font-semibold text-ink"
             >
               Navigate
             </span>
@@ -1242,7 +1244,7 @@
           </div>
           <div>
             <span
-              class="mb-6 block font-mono text-xs uppercase tracking-[0.2em] text-ink-soft"
+              class="mb-6 block font-display text-base font-semibold text-ink"
             >
               Get In Touch
             </span>
@@ -1287,7 +1289,7 @@
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.75"
         stroke-linecap="round"
         stroke-linejoin="round"
         class="w-5 h-5 shrink-0 text-red-500"

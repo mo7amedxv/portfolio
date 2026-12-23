@@ -17,6 +17,19 @@ menuBtn.addEventListener("click", () => {
   const isOpen = navLinksContainer.classList.contains("show");
   menuBtn.setAttribute("aria-expanded", isOpen);
 });
+function closeMenu() {
+  navLinksContainer.classList.remove("show");
+  menuBtn.classList.remove("show");
+  menuBtn.setAttribute("aria-expanded", "false");
+}
+navLinksContainer.addEventListener("click", (e) => {
+  if (e.target.closest("a")) closeMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !menuBtn.classList.contains("show")) return;
+  closeMenu();
+  menuBtn.focus();
+});
 const navSections = document.querySelectorAll("section[id]");
 const navAnchorLinks = document.querySelectorAll("header a[href^='#']");
 const navObserver = new IntersectionObserver(
@@ -41,20 +54,12 @@ const sections = document.querySelectorAll(".container");
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.remove("hide-up");
-        entry.target.classList.add("show");
-      } else {
-        entry.target.classList.remove("show");
-        if (entry.boundingClientRect.top < 0) {
-          entry.target.classList.add("hide-up");
-        } else {
-          entry.target.classList.remove("hide-up");
-        }
-      }
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
     });
   },
-  { threshold: 0.1 },
+  { rootMargin: "0px 0px -8% 0px" },
 );
 const footer = document.querySelector("footer");
 if (footer) {
@@ -80,6 +85,7 @@ sections.forEach((section) => {
   const preview = document.getElementById("project-preview");
   const previewImg = preview.querySelector("img");
   const projects = document.querySelectorAll(".project[data-preview-image]");
+  if (!projects.length) return;
   let mouseX = 0,
     mouseY = 0;
   let currentX = 0,
