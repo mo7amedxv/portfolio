@@ -121,11 +121,6 @@ sections.forEach((section) => {
     });
   });
 })();
-window.onbeforeunload = () => {
-  for (const form of document.getElementsByTagName("form")) {
-    form.reset();
-  }
-};
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.querySelector("#contact form");
   const popup = document.getElementById("form-error-popup");
@@ -160,6 +155,30 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
+  async function sendMessage() {
+    const button = form.querySelector('button[type="submit"]');
+    const status = document.getElementById("form-status");
+    if (button.disabled) return;
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error(response.status);
+      form.reset();
+      status.textContent = "Message sent. I'll usually reply within a day or two.";
+    } catch {
+      status.textContent =
+        "I couldn't confirm that your message was sent. Please try again, or email contact.mohamedhatem@gmail.com.";
+    } finally {
+      button.disabled = false;
+      status.classList.replace("text-ink-faint", "text-ink");
+    }
+  }
   form.addEventListener("submit", function (e) {
     const fields = form.querySelectorAll("[required]");
     let firstEmpty = null;
@@ -181,6 +200,9 @@ document.addEventListener("DOMContentLoaded", function () {
       emailField.focus();
       return;
     }
+
+    e.preventDefault();
+    sendMessage();
   });
 });
 document.querySelectorAll(".project-link-text").forEach((el) => {

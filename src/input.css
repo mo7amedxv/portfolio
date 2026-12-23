@@ -425,3 +425,5 @@ main .btn-fill {
   .ed-meta div + div { border-top: 0; border-left: 1px solid var(--border); }
   .ed-meta dd { margin-top: 0.35rem; font-size: 1.125rem; }
 }
+
+.footer-dark .social-link { width: 2.5rem; height: 2.5rem; }
