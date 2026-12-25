@@ -114,6 +114,18 @@ test("the motion layer keeps movement behind pointer and reduced-motion queries"
   assert.ok(css.includes("@media (prefers-reduced-motion: reduce)"));
 });
 
+test("desktop navigation hover is slower and has no underline", () => {
+  const nav = html.match(/<nav\b[^>]*id="navLinks"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav, "Missing main navigation");
+  const links = [...nav.matchAll(/<a\b[^>]*href="#[^"]+"[^>]*>/g)].map((match) => match[0]);
+  assert.equal(links.length, 5);
+  links.forEach((link) => {
+    assert.match(link, /md:duration-500/);
+    assert.doesNotMatch(link, /\bafter:/);
+  });
+  assert.match(css, /transition: translate 0\.6s var\(--ease\)/);
+});
+
 test("every responsive image candidate exists", () => {
   const candidates = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((match) =>
     match[1].split(",").map((entry) => entry.trim().split(/\s+/)[0]),
