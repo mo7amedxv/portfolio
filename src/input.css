@@ -84,6 +84,9 @@
   --space-12: 6rem;
   --space-16: 8rem;
   --maxw: 1100px;
+  --header-gap: 0.625rem;
+  --header-h: 3.5rem;
+  --header-space: calc(var(--header-gap) + var(--header-h));
 
   --dark-ghost: rgb(255 255 255 / 5%);
   --dark-shadow: rgba(0, 0, 0, 0.55);
@@ -177,11 +180,13 @@ html {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
+/* Each section's top padding already clears the floating header */
 main section {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 0;
 }
-header {
-  scroll-margin-top: -80px;
+/* phones have less section padding, so leave a little more room */
+@media (max-width: 767.98px) {
+  main section:not(#home) { scroll-margin-top: 1rem; }
 }
 .container {
   opacity: 0;
@@ -202,8 +207,34 @@ header {
 .cursor {
   animation: blink 1s step-end infinite;
 }
+/* Floating header: a pill whose edges line up with the page content */
 .topbar {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  height: var(--header-space);
+  padding: var(--header-gap) 1.5rem 0;
+  pointer-events: none;
+}
+.topbar-inner {
+  position: relative;
+  max-width: calc(var(--maxw) - 4rem);
+  height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: 1.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-elevated);
+  pointer-events: auto;
+}
+.header-cta { height: 2.5rem; }
+@media (min-width: 768px) {
+  :root {
+    --header-gap: 1rem;
+    --header-h: 3.75rem;
+  }
+  .topbar { padding-inline: 2rem; }
+  .topbar-inner { padding-inline: 1.5rem 0.625rem; }
 }
 .eyebrow::before {
   content: "$";
@@ -224,7 +255,7 @@ html[data-theme="light"] .icon-sun {
 }
 /* Keyboard users get a clear ring wherever mouse users get a hover */
 @layer base {
-  main :where(a, button):focus-visible {
+  :where(header, main) :where(a, button):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
@@ -343,30 +374,94 @@ main .btn-fill {
     linear-gradient(var(--ghost) 1px, transparent 1px),
     linear-gradient(90deg, var(--ghost) 1px, transparent 1px);
   background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse at 75% 45%, #000, transparent 68%);
+  mask-image: radial-gradient(ellipse 80% 70% at 55% 45%, #000 20%, transparent 100%);
 }
 
+/* Hero: one column on phones, name over two columns on tablets,
+   name and intro beside a full-height portrait on desktops */
+.hero {
+  margin-top: calc(-1 * var(--header-space));
+  padding-block: calc(var(--header-space) + 2.5rem) 4rem;
+}
+.hero-inner {
+  display: grid;
+  grid-template-areas: "name" "intro" "photo";
+  row-gap: 1.5rem;
+}
+.hero-name {
+  grid-area: name;
+  margin-left: -0.05em;
+  font-size: clamp(3.5rem, 19.5vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.hero-name span { display: block; }
+.hero-intro { grid-area: intro; }
 .hero-photo {
-  width: min(100%, 26rem);
-  justify-self: start;
+  grid-area: photo;
+  position: relative;
+  width: 100%;
+  margin-top: 1rem;
+  aspect-ratio: 4 / 5;
+}
+/* large phones: keep the portrait full width without it towering */
+@media (min-width: 480px) {
+  .hero-photo { aspect-ratio: 5 / 4; }
 }
 .hero-photo img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+  height: 100%;
   object-fit: cover;
+  object-position: 50% 30%;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-elevated);
   user-select: none;
 }
 @media (min-width: 768px) {
-  .hero-photo { width: 100%; justify-self: end; }
-  .hero-photo img { aspect-ratio: 4 / 5; }
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--header-space) + 3rem) 7rem;
+  }
+  .hero-inner {
+    grid-template-areas: "name name" "intro photo";
+    grid-template-columns: minmax(0, 1fr) clamp(17rem, 40vw, 21rem);
+    gap: 2.5rem;
+  }
+  .hero-name { font-size: 12.35vw; }
+  .hero-name span { display: inline; }
+  /* the portrait takes its height from the text beside it */
+  .hero-photo {
+    min-height: 22rem;
+    margin-top: 0;
+    aspect-ratio: auto;
+  }
+  /* buttons sit on the portrait's bottom edge */
+  .hero-intro { display: flex; flex-direction: column; }
+  .hero-intro > p:last-of-type { margin-bottom: 2rem; }
+  .hero-intro > div { margin-top: auto; }
 }
-@media (min-width: 1024px) {
-  .hero-photo { width: 340px; }
+@media (min-width: 900px) {
+  .hero-inner {
+    grid-template-areas: "name photo" "intro photo";
+    grid-template-columns: minmax(0, 1fr) clamp(21rem, 36vw, 25rem);
+    column-gap: clamp(3rem, 6vw, 5rem);
+    row-gap: 2rem;
+  }
+  /* limited by height too, so the hero fits short laptop screens */
+  .hero-name {
+    font-size: clamp(5.5rem, min(15vw - 2.25rem, 19svh), 8.5rem);
+    text-box: trim-start cap alphabetic;
+  }
+  .hero-name span { display: block; }
+  .hero-photo { min-height: 0; }
+}
+@media (min-width: 768px) and (max-height: 700px) {
+  .hero { padding-block: calc(var(--header-space) + 2rem) 3rem; }
 }
 
 /* Scroll-down hint: a word over a thin line with a light running down it */
@@ -399,7 +494,7 @@ main .btn-fill {
   background: linear-gradient(transparent, var(--text-primary));
   animation: scroll-line 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (min-height: 720px) {
   .scroll-hint { display: flex; }
 }
 @keyframes scroll-line {
@@ -434,16 +529,19 @@ main .btn-fill {
   html.menu-open { overflow: hidden; }
   #navLinks {
     position: absolute;
-    top: 60px;
-    inset-inline: 0;
+    top: calc(100% + 0.5rem);
+    inset-inline: -1px;
     z-index: 40;
-    height: calc(100vh - 60px);
-    height: calc(100dvh - 60px);
+    height: calc(100vh - var(--header-space) - 1.25rem);
+    height: calc(100dvh - var(--header-space) - 1.25rem);
     flex-direction: column;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 0.5rem 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
-    background: var(--bg);
+    padding: 0.5rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-elevated);
     visibility: hidden;
     opacity: 0;
     translate: 0 -8px;
@@ -479,10 +577,14 @@ main .btn-fill {
 /* Phones without JavaScript: the links sit in the header, always visible */
 @media (scripting: none) and (max-width: 767.98px) {
   .topbar { position: static; height: auto; }
-  .topbar-inner { flex-wrap: wrap; height: auto; padding-block: 0.625rem; }
+  .topbar-inner { flex-wrap: wrap; height: auto; padding: 0.625rem 1.25rem; border-radius: 1.5rem; }
+  .topbar-inner > div:first-child { display: contents; }
+  .hero { margin-top: 0; padding-top: 2.5rem; }
   #navLinks {
     position: static;
     order: 1;
+    border: 0;
+    box-shadow: none;
     width: 100%;
     height: auto;
     flex-flow: row wrap;
@@ -501,6 +603,7 @@ main .btn-fill {
     font-family: inherit;
     font-size: 0.92rem;
   }
+  #navLinks a:nth-last-child(2) { margin-bottom: 0; }
   #navLinks .nav-cta,
   #navToggle { display: none; }
 }

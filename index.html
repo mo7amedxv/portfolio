@@ -132,43 +132,45 @@
   </head>
   <body class="bg-surface font-body text-ink">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header
-      class="topbar h-[60px] sticky top-0 z-50 border-b border-line backdrop-blur-md"
-    >
-      <div
-        class="topbar-inner h-full flex items-center px-8 justify-between max-w-container mx-auto"
-      >
-        <div class="logo flex items-center">
-          <a href="#" class="logo-text text-ink font-display">Mohamed</a>
-        </div>
-        <nav
-          class="nav-links flex text-[0.92rem] md:flex-row md:items-center md:gap-8"
-          id="navLinks"
-        >
+    <header class="topbar sticky top-0 z-50">
+      <div class="topbar-inner flex items-center justify-between gap-3">
+        <div class="flex items-center md:gap-7 lg:gap-12">
+          <div class="logo flex items-center">
+            <a
+              href="#"
+              class="logo-text font-display text-lg font-semibold tracking-[-0.02em] text-ink"
+              >Mohamed</a
+            >
+          </div>
+          <nav
+            aria-label="Main"
+            class="nav-links flex text-[0.92rem] md:flex-row md:items-center md:gap-5 lg:gap-8"
+            id="navLinks"
+          >
           <a
-            class="block w-full relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
+            class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
             href="#home"
             >Home</a
           >
 
           <a
-            class="block w-full relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
+            class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
             href="#projects"
             >Projects</a
           >
           <a
-            class="block w-full relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
+            class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
             href="#about"
             >About</a
           >
           <a
-            class="block w-full relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
+            class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
             href="#skills"
             >Skills</a
           >
 
           <a
-            class="block w-full relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
+            class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300 md:hover:after:w-full"
             href="#contact"
             >Contact</a
           >
@@ -192,10 +194,31 @@
             </svg>
             Get in Touch
           </a>
-        </nav>
-        <div class="nav-right flex items-center gap-3">
+          </nav>
+        </div>
+        <div class="nav-right flex items-center gap-2">
+          <a
+            class="header-cta hidden items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-contrast transition duration-200 hover:opacity-85 active:scale-95 md:inline-flex"
+            href="https://wa.me/201221121083"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get in Touch on WhatsApp (opens in a new tab)"
+          >
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              class="h-[18px] w-[18px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+              />
+            </svg>
+            Get in Touch
+          </a>
           <button
-            class="theme-toggle flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line bg-surface-raised text-ink transition-colors duration-200 hover:border-line-strong"
+            class="theme-toggle flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-raised text-ink transition-colors duration-200 hover:border-line-strong"
             id="themeToggle"
             aria-label="Toggle dark and light mode"
           >
@@ -227,7 +250,7 @@
             aria-expanded="false"
             aria-controls="navLinks"
             aria-label="Toggle navigation menu"
-            class="group relative flex h-[38px] w-[38px] items-center justify-center rounded-md border border-line bg-surface-raised md:hidden"
+            class="group relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-raised md:hidden"
           >
             <span
               class="absolute h-[2px] w-5 rounded-full bg-ink transition-all duration-300 -translate-y-[6px] group-[.show]:translate-y-0 group-[.show]:rotate-45"
@@ -243,43 +266,42 @@
       </div>
     </header>
     <main id="main-content">
-      <section
-        id="home"
-        class="relative flex items-center overflow-hidden pt-10 pb-16 sm:pt-16 md:min-h-[calc(100svh-60px)] md:py-24"
-      >
+      <section id="home" class="hero relative overflow-hidden">
         <div class="hero-grid-bg" aria-hidden="true"></div>
         <div
-          class="hero-inner container relative mx-auto grid w-full max-w-container items-center gap-12 py-0 px-8 md:grid-cols-[minmax(0,1fr)_clamp(240px,30vw,300px)] lg:grid-cols-[1.1fr_0.9fr]"
+          class="hero-inner container relative mx-auto w-full max-w-container px-6 md:px-8"
         >
-          <div class="min-w-0">
-            <h1
-              class="mb-3 font-display text-[clamp(3.25rem,15vw,3.75rem)] sm:text-[clamp(2.6rem,7vw,4.25rem)] font-bold leading-[1.05] tracking-tight"
-            >
-              <span class="block sm:inline">Mohamed</span>
-              <span class="block sm:inline">Hatem</span>
-            </h1>
+          <h1 class="hero-name font-display font-bold">
+            <span>Mohamed</span>
+            <span>Hatem</span>
+          </h1>
+          <div class="hero-intro min-w-0">
             <p
-              class="mb-8 font-display text-[clamp(1.0625rem,2.5vw,1.5rem)] font-medium text-ink-soft"
+              class="font-display text-[clamp(1.125rem,2vw,1.5rem)] font-medium leading-snug text-ink"
             >
-              <span class="block sm:inline">Front-End Developer</span>
-              <span class="hidden sm:inline">•</span>
-              <span class="block sm:inline">Alexandria, Egypt</span>
+              <span class="block sm:inline md:block lg:inline"
+                >Front-End Developer</span
+              >
+              <span class="hidden sm:inline md:hidden lg:inline">•</span>
+              <span class="block sm:inline md:block lg:inline"
+                >Alexandria, Egypt</span
+              >
             </p>
             <p
-              class="mb-10 max-w-[600px] text-[1.15rem] leading-relaxed text-ink-soft"
+              class="mt-4 max-w-[48ch] text-pretty text-[1.0625rem] leading-relaxed text-ink-soft lg:text-[1.125rem]"
             >
               I build custom websites for clients and make sure they work
               properly on any screen. I care about speed and accessibility too.
               Whether you have an idea or a design, I can turn it into a
               website.
             </p>
-            <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="https://wa.me/201221121083"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Get in Touch on WhatsApp (opens in a new tab)"
-                class="inline-flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-md font-semibold text-accent-contrast transition-all duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95 max-sm:min-h-12 cta-primary cta"
+                class="inline-flex items-center justify-center gap-3 rounded-full bg-accent min-h-14 flex-auto px-7 py-4 lg:flex-none lg:px-8 text-base font-semibold text-accent-contrast transition-all duration-200 hover:opacity-90 hover:shadow-card-hover active:scale-95 cta-primary cta"
               >
                 <svg
                   aria-hidden="true"
@@ -296,7 +318,7 @@
               </a>
               <a
                 href="#projects"
-                class="inline-flex items-center justify-center gap-3 rounded-full border border-line-strong px-8 py-4 text-md font-semibold text-ink transition-all duration-200 hover:border-accent hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95 max-sm:min-h-12 cta cta-secondary btn-fill"
+                class="inline-flex items-center justify-center gap-3 rounded-full border border-line-strong min-h-14 flex-auto px-7 py-4 lg:flex-none lg:px-8 text-base font-semibold text-ink transition-all duration-200 hover:border-accent hover:text-accent-contrast focus-visible:text-accent-contrast active:scale-95 cta cta-secondary btn-fill"
               >
                 <svg
                   aria-hidden="true"
@@ -330,22 +352,22 @@
       </section>
       <section
         id="projects"
-        class="projects relative overflow-hidden border-y border-line bg-surface-raised py-16 md:py-24"
+        class="projects relative overflow-hidden border-y border-line bg-surface-raised py-20 md:py-28"
       >
         <div
-          class="projects-inner container mx-auto w-full max-w-container px-8"
+          class="projects-inner container mx-auto w-full max-w-container px-6 md:px-8"
         >
           <div
-            class="section-head relative isolate mb-14 max-w-[640px] md:mb-20"
+            class="section-head mb-12 max-w-[640px] md:mb-16"
           >
             <h2
-              class="font-display text-[clamp(2rem,4vw,2.5rem)] font-semibold tracking-[-0.02em]"
+              class="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
             >
               Projects
             </h2>
 
             <p
-              class="font-body text-[clamp(.9rem,1rem,1.1rem)] tracking-[-0.02em] text-ink-soft text-balance"
+              class="mt-3 font-body text-base text-balance text-ink-soft md:text-lg"
             >
               A few things I've designed, built, and shipped.
             </p>
@@ -637,9 +659,9 @@
           />
         </div>
       </section>
-      <section id="about" class="about py-16 md:py-24">
+      <section id="about" class="about py-20 md:py-28">
         <div
-          class="about-inner container grid w-full max-w-container items-center gap-10 px-8 mx-auto md:grid-cols-2 md:gap-12 lg:gap-16"
+          class="about-inner container grid w-full max-w-container items-center gap-10 px-6 md:px-8 mx-auto md:grid-cols-2 md:gap-12 lg:gap-16"
         >
           <div>
             <h2
@@ -678,16 +700,16 @@
       </section>
       <section
         id="skills"
-        class="skills border-y border-line bg-surface-raised py-16 md:py-24"
+        class="skills border-y border-line bg-surface-raised py-20 md:py-28"
       >
-        <div class="max-w-container container mx-auto w-full px-8">
-          <div class="mb-10 max-w-[640px]">
+        <div class="max-w-container container mx-auto w-full px-6 md:px-8">
+          <div class="section-head mb-12 max-w-[640px] md:mb-16">
             <h2
-              class="font-display text-[clamp(2rem,4vw,2.5rem)] font-semibold tracking-[-0.02em]"
+              class="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
             >
               Skills
             </h2>
-            <p class="font-body text-ink-soft">
+            <p class="mt-3 font-body text-base text-balance text-ink-soft md:text-lg">
               What I build with, and where you can see it.
             </p>
           </div>
@@ -805,10 +827,10 @@
       </section>
       <section
         id="contact"
-        class="contact footer-dark border-t border-line bg-surface text-ink py-16 md:py-24"
+        class="contact footer-dark border-t border-line bg-surface text-ink py-20 md:py-28"
       >
         <div
-          class="contact-inner container px-8 max-w-container mx-auto w-full"
+          class="contact-inner container px-6 md:px-8 max-w-container mx-auto w-full"
         >
           <div class="grid gap-12 lg:grid-cols-[5fr_6fr]">
             <div class="flex flex-col">
@@ -971,7 +993,7 @@
       </section>
     </main>
     <footer class="footer-dark bg-surface text-ink">
-      <div class="max-w-container mx-auto w-full px-8">
+      <div class="max-w-container mx-auto w-full px-6 md:px-8">
         <div
           class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6"
         >
