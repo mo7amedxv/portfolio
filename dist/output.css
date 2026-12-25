@@ -1004,8 +1004,8 @@
       font-size: var(--text-lg);
       line-height: var(--tw-leading, var(--text-lg--line-height));
     }
-    .lg\:text-\[1\.125rem\] {
-      font-size: 1.125rem;
+    .lg\:text-\[1\.2rem\] {
+      font-size: 1.2rem;
     }
   }
 }
@@ -1230,7 +1230,7 @@ main section {
   }
   .nav-slide > span {
     text-shadow: 0 1.5em currentColor;
-    transition: translate 0.35s var(--ease);
+    transition: translate 0.6s var(--ease);
   }
   #navLinks a:hover .nav-slide > span, #navLinks a:focus-visible .nav-slide > span {
     translate: 0 -1.5em;
