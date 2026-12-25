@@ -847,9 +847,6 @@
     .sm\:col-span-2 {
       grid-column: span 2 / span 2;
     }
-    .sm\:inline {
-      display: inline;
-    }
     .sm\:w-auto {
       width: auto;
     }
@@ -875,9 +872,6 @@
     }
     .md\:mb-16 {
       margin-bottom: calc(var(--spacing) * 16);
-    }
-    .md\:block {
-      display: block;
     }
     .md\:hidden {
       display: none;
@@ -975,9 +969,6 @@
   @media (width >= 64rem) {
     .lg\:mt-auto {
       margin-top: auto;
-    }
-    .lg\:inline {
-      display: inline;
     }
     .lg\:flex-none {
       flex: none;
@@ -1407,7 +1398,45 @@ main .btn-fill {
   box-shadow: var(--shadow-elevated);
   user-select: none;
 }
-@media (min-width: 768px) {
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.125rem;
+  overflow: hidden;
+}
+.hero-meta span {
+  position: relative;
+  white-space: nowrap;
+}
+.hero-meta span + span::before {
+  content: "\2022" / "";
+  position: absolute;
+  right: 100%;
+  width: 1.125rem;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .hero-inner {
+    grid-template-areas: "name name" "intro photo";
+    grid-template-columns: minmax(0, 1fr) clamp(12.5rem, 32vw, 18rem);
+    gap: 2rem;
+  }
+  .hero-name {
+    font-size: 11.9vw;
+  }
+  .hero-name span {
+    display: inline;
+  }
+  .hero-photo {
+    min-height: 19rem;
+    margin-top: 0;
+    aspect-ratio: auto;
+  }
+  .hero-intro {
+    align-self: center;
+  }
+}
+@media (min-width: 800px) {
   .hero {
     display: flex;
     align-items: center;
@@ -1415,38 +1444,13 @@ main .btn-fill {
     padding-block: calc(var(--header-space) + 3rem) 7rem;
   }
   .hero-inner {
-    grid-template-areas: "name name" "intro photo";
-    grid-template-columns: minmax(0, 1fr) clamp(17rem, 40vw, 21rem);
-    gap: 2.5rem;
-  }
-  .hero-name {
-    font-size: 12.35vw;
-  }
-  .hero-name span {
-    display: inline;
+    grid-template-areas: "name photo" "intro photo";
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 36vw, 25rem);
+    column-gap: clamp(2.5rem, 6vw, 5rem);
+    row-gap: 2rem;
   }
   .hero-photo {
-    min-height: 22rem;
-    margin-top: 0;
-    aspect-ratio: auto;
-  }
-  .hero-intro {
-    display: flex;
-    flex-direction: column;
-  }
-  .hero-intro > p:last-of-type {
-    margin-bottom: 2rem;
-  }
-  .hero-intro > div {
-    margin-top: auto;
-  }
-}
-@media (min-width: 900px) {
-  .hero-inner {
-    grid-template-areas: "name photo" "intro photo";
-    grid-template-columns: minmax(0, 1fr) clamp(21rem, 36vw, 25rem);
-    column-gap: clamp(3rem, 6vw, 5rem);
-    row-gap: 2rem;
+    min-height: 0;
   }
   .hero-name {
     font-size: clamp(5.5rem, min(15vw - 2.25rem, 19svh), 8.5rem);
@@ -1455,11 +1459,8 @@ main .btn-fill {
   .hero-name span {
     display: block;
   }
-  .hero-photo {
-    min-height: 0;
-  }
 }
-@media (min-width: 768px) and (max-height: 700px) {
+@media (min-width: 800px) and (max-height: 700px) {
   .hero {
     padding-block: calc(var(--header-space) + 2rem) 3rem;
   }
@@ -1495,7 +1496,7 @@ main .btn-fill {
   background: linear-gradient(transparent, var(--text-primary));
   animation: scroll-line 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-@media (min-width: 768px) and (min-height: 720px) {
+@media (min-width: 800px) and (min-height: 720px) {
   .scroll-hint {
     display: flex;
   }
