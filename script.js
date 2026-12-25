@@ -39,7 +39,6 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (e.key !== "Tab") return;
-  // Keep Tab in the order seen on screen: header controls, then the panel
   const items = [
     ...headerControls,
     menuBtn,
@@ -55,7 +54,7 @@ window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
   if (e.matches) closeMenu();
 });
 const navSections = document.querySelectorAll("section[id]");
-const navAnchorLinks = document.querySelectorAll("header a[href^='#']");
+const navAnchorLinks = document.querySelectorAll("#navLinks a[href^='#']");
 const navObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -87,23 +86,6 @@ const observer = new IntersectionObserver(
   },
   { rootMargin: "0px 0px -8% 0px" },
 );
-const footer = document.querySelector("footer");
-if (footer) {
-  const footerObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navAnchorLinks.forEach((link) => {
-            link.classList.remove("active-link");
-            link.removeAttribute("aria-current");
-          });
-        }
-      });
-    },
-    { threshold: 0.5 },
-  );
-  footerObserver.observe(footer);
-}
 sections.forEach((section) => {
   observer.observe(section);
 });
@@ -241,19 +223,16 @@ document.querySelectorAll(".project-link-text").forEach((el) => {
   });
 });
 
-// Hover effects that need the cursor position. Mouse and trackpad only.
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Hybrid laptops can also be touched, so ignore touch pointers.
   function onPointer(element, type, handler) {
     element.addEventListener(type, (e) => {
       if (e.pointerType !== "touch") handler(e);
     });
   }
 
-  // Fill starts where the cursor enters and drains towards where it leaves
   document.querySelectorAll(".btn-fill").forEach((button) => {
     function setOrigin(e) {
       const box = button.getBoundingClientRect();

@@ -86,7 +86,6 @@ test("project links use the current live sites and repositories", () => {
 test("both case studies use local screenshots and no embedded pages", () => {
   assert.equal((html.match(/<article class="case-study"/g) || []).length, 2);
   assert.doesNotMatch(html, /<(?:iframe|embed|object|frame)\b/i);
-  // Each case study: a linked wide shot, a phone shot and a wider detail shot.
   assert.equal((html.match(/<figure class="shot /g) || []).length, 6);
   assert.equal((html.match(/<figure class="shot shot--wide/g) || []).length, 4);
 });

@@ -86,7 +86,6 @@
   --maxw: 1100px;
   --header-gap: 0.875rem;
   --header-h: 3.75rem;
-  /* extra room between the pill and whatever follows it */
   --header-below: 0.5rem;
   --header-space: calc(var(--header-gap) + var(--header-h) + var(--header-below));
 
@@ -182,11 +181,9 @@ html {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
-/* Each section's top padding already clears the floating header */
 main section {
   scroll-margin-top: 0;
 }
-/* phones have less section padding, so leave a little more room */
 @media (max-width: 767.98px) {
   main section:not(#home) { scroll-margin-top: 1rem; }
 }
@@ -209,7 +206,6 @@ main section {
 .cursor {
   animation: blink 1s step-end infinite;
 }
-/* Floating header: a pill whose edges line up with the page content */
 .topbar {
   height: var(--header-space);
   padding: var(--header-gap) 1.5rem 0;
@@ -240,8 +236,6 @@ main section {
   #navLinks a:not(.nav-cta) { font-weight: 500; }
 }
 
-/* Desktop nav: the label slides up and its copy (a text shadow, so screen
-   readers hear it once) follows it in. Nothing changes size. */
 .nav-slide,
 .nav-slide > span { display: block; }
 @media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -274,7 +268,6 @@ html[data-theme="light"] .icon-sun {
   background: var(--text-primary);
   color: var(--bg);
 }
-/* Keyboard users get a clear ring wherever mouse users get a hover */
 @layer base {
   :where(header, main) :where(a, button):focus-visible {
     outline: 2px solid var(--accent);
@@ -282,9 +275,7 @@ html[data-theme="light"] .icon-sun {
   }
 }
 
-/* ===== Hover effects ===== */
 
-/* Curtain reveal on project screenshots */
 .reveal-img {
   position: absolute;
   inset: 0;
@@ -311,7 +302,6 @@ html[data-theme="light"] .icon-sun {
   }
 }
 
-/* Circle fill from the cursor's entry point */
 .btn-fill {
   position: relative;
   overflow: hidden;
@@ -331,7 +321,6 @@ html[data-theme="light"] .icon-sun {
   scale: 0;
   transition: scale 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* the text colour changes at the same pace as the fill */
 main .btn-fill {
   transition-duration: 0.6s;
 }
@@ -351,7 +340,6 @@ main .btn-fill {
   }
 }
 
-/* ===== Shared pieces ===== */
 .skip-link {
   position: fixed;
   top: 0.5rem;
@@ -386,7 +374,6 @@ main .btn-fill {
   outline-offset: 3px;
 }
 
-/* drawing-board grid behind the hero */
 .hero-grid-bg {
   position: absolute;
   inset: 0;
@@ -398,8 +385,6 @@ main .btn-fill {
   mask-image: radial-gradient(ellipse 80% 70% at 55% 45%, #000 20%, transparent 100%);
 }
 
-/* Hero: one column on phones, name over two columns on tablets,
-   name and intro beside a full-height portrait on desktops */
 .hero {
   margin-top: calc(-1 * var(--header-space));
   padding-block: calc(var(--header-space) + 2.5rem) 4rem;
@@ -425,7 +410,6 @@ main .btn-fill {
   margin-top: 1rem;
   aspect-ratio: 4 / 5;
 }
-/* large phones: keep the portrait full width without it towering */
 @media (min-width: 480px) {
   .hero-photo { aspect-ratio: 5 / 4; }
 }
@@ -441,8 +425,6 @@ main .btn-fill {
   box-shadow: var(--shadow-elevated);
   user-select: none;
 }
-/* Role and location share a line when they fit. The dot sits in the gap
-   before the second item, so it is clipped away if that item wraps. */
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -457,7 +439,6 @@ main .btn-fill {
   width: 1.125rem;
   text-align: center;
 }
-/* small tablets: name across the top, intro beside the portrait */
 @media (min-width: 640px) {
   .hero-inner {
     grid-template-areas: "name name" "intro photo";
@@ -466,7 +447,6 @@ main .btn-fill {
   }
   .hero-name { font-size: 11.9vw; }
   .hero-name span { display: inline; }
-  /* stretches with the text beside it, but never turns landscape */
   .hero-photo {
     min-height: 19rem;
     margin-top: 0;
@@ -474,7 +454,6 @@ main .btn-fill {
   }
   .hero-intro { align-self: center; }
 }
-/* wider: name and intro beside a full-height portrait */
 @media (min-width: 800px) {
   .hero {
     display: flex;
@@ -488,7 +467,6 @@ main .btn-fill {
     column-gap: clamp(2.5rem, 6vw, 5rem);
     row-gap: 2rem;
   }
-  /* limited by height too, so the hero fits short laptop screens */
   .hero-photo { min-height: 0; }
   .hero-name {
     font-size: clamp(5.5rem, min(15vw - 2.25rem, 19svh), 8.5rem);
@@ -500,7 +478,6 @@ main .btn-fill {
   .hero { padding-block: calc(var(--header-space) + 2rem) 3rem; }
 }
 
-/* Scroll-down hint: a word over a thin line with a light running down it */
 .scroll-hint {
   position: absolute;
   bottom: 0;
@@ -541,7 +518,6 @@ main .btn-fill {
   .scroll-hint-line::after { animation: none; }
 }
 
-/* About photo: black and white, colour on hover (or tap) */
 .about-photo { cursor: pointer; }
 .about-photo img {
   display: block;
@@ -560,11 +536,8 @@ main .btn-fill {
   .about-photo img { transition: none; }
 }
 
-/* Phones: full-screen menu under the logo and close button */
 @media (max-width: 767.98px) {
   html.menu-open { overflow: hidden; }
-  /* The pill's blur moves to a pseudo-element: a backdrop-filter on the pill
-     itself would trap the fixed menu inside it */
   .topbar-inner {
     background: transparent;
     -webkit-backdrop-filter: none;
@@ -591,7 +564,6 @@ main .btn-fill {
     overscroll-behavior: contain;
     padding: 0.5rem 2rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
     background: var(--bg);
-    /* a border, so scrolled links never pass under the logo and buttons */
     border-top: var(--header-space) solid var(--bg);
     visibility: hidden;
     opacity: 0;
@@ -637,7 +609,6 @@ main .btn-fill {
   #navLinks a:nth-last-child(2) { margin-bottom: 1.5rem; }
 }
 
-/* Phones without JavaScript: the links sit in the header, always visible */
 @media (scripting: none) and (max-width: 767.98px) {
   .topbar { position: static; height: auto; }
   .topbar-inner { flex-wrap: wrap; height: auto; padding: 0.625rem 1.25rem; border-radius: 1.5rem; }
@@ -688,7 +659,6 @@ main .btn-fill {
   .container { opacity: 1; transform: none; }
 }
 
-/* Monochrome areas: header, skills, footer and secondary (fill) buttons */
 .topbar,
 #skills,
 .footer-dark,
@@ -697,7 +667,6 @@ main .btn-fill {
   --accent-contrast: var(--bg);
 }
 
-/* About: a full-width masthead over one centred reading column */
 .ed-masthead { container-type: inline-size; border-bottom: 1px solid var(--border-strong); }
 .ed-masthead h2 {
   margin-left: -0.03em;
