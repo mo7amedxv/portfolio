@@ -99,7 +99,7 @@
   --dark-text-primary: #f2f2f0;
   --dark-text-secondary: #a3a3a0;
   --dark-text-tertiary: #85857f;
-  --dark-accent: #b4c0d8;
+  --dark-accent: #f2f2f0;
   --dark-accent-contrast: #0a0a0a;
 
   --light-ghost: rgb(10 10 10 / 5%);
@@ -112,7 +112,7 @@
   --light-text-primary: #121210;
   --light-text-secondary: #5c5c58;
   --light-text-tertiary: #6e6e6a;
-  --light-accent: #2f3e5c;
+  --light-accent: #121210;
   --light-accent-contrast: #ffffff;
 
   --ghost: var(--dark-ghost);
@@ -299,7 +299,7 @@ html[data-theme="light"] .icon-sun {
   width: 250%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--border);
   translate: -50% -50%;
   scale: 0;
   transition: scale 0.8s cubic-bezier(0.4, 0, 0.2, 1);
@@ -348,9 +348,8 @@ main .btn-fill {
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .social-link:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--border);
+  border-color: var(--text-tertiary);
 }
 .social-link:focus-visible {
   outline: 2px solid var(--accent);
@@ -643,14 +642,6 @@ main .btn-fill {
 }
 @media (scripting: none) {
   .container { opacity: 1; transform: none; }
-}
-
-.topbar,
-#services,
-#contact,
-.btn-fill {
-  --accent: var(--text-primary);
-  --accent-contrast: var(--bg);
 }
 
 .ed-masthead { container-type: inline-size; border-bottom: 1px solid var(--border-strong); }
