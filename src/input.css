@@ -143,23 +143,6 @@ html[data-theme="light"] {
   --accent: var(--light-accent);
   --accent-contrast: var(--light-accent-contrast);
 }
-.footer-dark {
-  --bg: var(--dark-bg-elevated-2);
-  --bg-elevated: var(--dark-bg-elevated);
-  --border: var(--dark-border);
-  --border-strong: var(--dark-border-strong);
-  --text-primary: var(--dark-text-primary);
-  --text-secondary: var(--dark-text-secondary);
-  --text-tertiary: var(--dark-text-tertiary);
-  --accent: var(--dark-accent);
-  --accent-contrast: var(--dark-accent-contrast);
-  --ghost: var(--dark-ghost);
-  --shadow: var(--dark-shadow);
-}
-
-html[data-theme="light"] .footer-dark {
-  --bg: var(--dark-bg);
-}
 html {
   scroll-behavior: smooth;
 }
@@ -374,22 +357,12 @@ main .btn-fill {
   outline-offset: 3px;
 }
 
-.hero-grid-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--ghost) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ghost) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 80% 70% at 55% 45%, #000 20%, transparent 100%);
-}
-
 .hero {
   margin-top: calc(-1 * var(--header-space));
   padding-block: calc(var(--header-space) + 2.5rem) 4rem;
 }
 .hero-inner {
+  isolation: isolate;
   display: grid;
   grid-template-areas: "name" "intro" "photo";
   row-gap: 1.5rem;
@@ -412,6 +385,19 @@ main .btn-fill {
 }
 @media (min-width: 480px) {
   .hero-photo { aspect-ratio: 5 / 4; }
+}
+.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: -16rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--text-primary) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 5%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
 }
 .hero-photo img {
   position: absolute;
@@ -661,7 +647,7 @@ main .btn-fill {
 
 .topbar,
 #skills,
-.footer-dark,
+#contact,
 .btn-fill {
   --accent: var(--text-primary);
   --accent-contrast: var(--bg);
@@ -704,4 +690,4 @@ main .btn-fill {
   .ed-meta dd { margin-top: 0.35rem; font-size: 1.125rem; }
 }
 
-.footer-dark .social-link { width: 2.5rem; height: 2.5rem; }
+footer .social-link { width: 2.5rem; height: 2.5rem; }
