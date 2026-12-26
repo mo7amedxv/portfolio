@@ -32,6 +32,12 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f7f7f5" />
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <link rel="icon" href="images/favicon/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg" />
     <link
@@ -59,33 +65,6 @@
     />
 
     <style>
-      @media screen and (min-width: 768px) {
-        :root {
-          --bg-color: #f2f2f0;
-          --active-link-color: #121210;
-        }
-
-        [data-theme="dark"] {
-          --bg-color: #121210;
-          --active-link-color: #f2f2f0;
-        }
-
-        header a.active-link {
-          color: var(--active-link-color);
-        }
-
-        a.active-link::after {
-          content: "";
-          position: absolute;
-          inset-inline-start: 0;
-          bottom: 3px;
-          height: 1px;
-          width: 100%;
-          border-radius: 9999px;
-          background-color: var(--accent, #121210);
-          transition: all 0.3s ease;
-        }
-      }
       button,
       .hero-inner a,
       .logo,
@@ -155,23 +134,23 @@
             id="navLinks"
           >
             <a
-              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300"
+              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink"
               href="#projects"
               ><span class="nav-slide"><span>Projects</span></span></a
             >
             <a
-              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300"
+              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink"
               href="#about"
               ><span class="nav-slide"><span>About</span></span></a
             >
             <a
-              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300"
+              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink"
               href="#services"
               ><span class="nav-slide"><span>Services</span></span></a
             >
 
             <a
-              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink after:content-none md:after:content-[''] md:after:absolute md:after:start-0 md:after:bottom-[3px] md:after:h-[1px] md:after:w-0 md:after:rounded-full md:after:bg-accent md:after:transition-all md:after:duration-300"
+              class="block w-full md:w-auto relative py-4 md:py-2 text-ink-soft transition-colors duration-300 hover:text-ink"
               href="#contact"
               ><span class="nav-slide"><span>Contact</span></span></a
             >
@@ -668,7 +647,7 @@
               <p class="max-w-[60ch]">
                 I make websites for small businesses, landing pages, and
                 personal websites. I also build simple stores with WhatsApp
-                orders, and I can update websites you already have
+                orders, and I can update websites you already have.
               </p>
               <p class="max-w-[60ch]">
                 I start by understanding your idea, then I build a simple
@@ -868,7 +847,7 @@
                 Have a project in mind?
               </h2>
               <p class="mt-4 max-w-[36ch] font-body text-lg text-ink-soft">
-                Tell me what you need and where it goes.
+                Tell me what you need. I usually reply within a day or two.
               </p>
               <div class="mt-8 flex flex-col items-start gap-3">
                 <a

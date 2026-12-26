@@ -208,7 +208,7 @@ main section {
   box-shadow: var(--shadow-elevated);
   pointer-events: auto;
 }
-.header-cta { height: 2.5rem; }
+.header-cta { height: 2.5rem; white-space: nowrap; }
 @media (min-width: 768px) {
   :root {
     --header-gap: 1.25rem;
@@ -216,7 +216,12 @@ main section {
   }
   .topbar { padding-inline: 2rem; }
   .topbar-inner { padding-inline: 1.75rem 0.75rem; }
-  #navLinks a:not(.nav-cta) { font-weight: 500; }
+  #navLinks a:not(.nav-cta) {
+    font-weight: 500;
+  }
+  #navLinks a.active-link {
+    color: var(--text-primary);
+  }
 }
 
 .nav-slide,
@@ -583,8 +588,6 @@ main .btn-fill {
   }
   #navLinks a.active-link {
     color: var(--text-primary);
-    text-decoration: underline 1px var(--accent);
-    text-underline-offset: 8px;
   }
   #navLinks .nav-cta {
     flex-shrink: 0;
