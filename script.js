@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       if (!response.ok) throw new Error(response.status);
       form.reset();
-      status.textContent = "Message sent. I'll usually reply within a day or two.";
+      status.textContent = "Message sent. I'll reply the same day.";
     } catch {
       status.textContent =
         "I couldn't confirm that your message was sent. Please try again, or email contact.mohamedhatem@gmail.com.";

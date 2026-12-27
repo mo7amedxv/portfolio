@@ -223,6 +223,13 @@ main section {
     color: var(--text-primary);
   }
 }
+/* while another link is hovered or focused, the current one rests in the normal shade */
+@media (min-width: 768px) {
+  #navLinks:has(a:not(.nav-cta):is(:hover, :focus-visible))
+    a.active-link:not(:hover, :focus-visible) {
+    color: var(--text-tertiary);
+  }
+}
 
 .nav-slide,
 .nav-slide > span { display: block; }
