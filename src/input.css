@@ -422,6 +422,16 @@ main .btn-fill {
   box-shadow: var(--shadow-elevated);
   user-select: none;
 }
+.hero-photo img {
+  filter: grayscale(1) contrast(0.92) brightness(1.03);
+  transition: filter 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .hero-photo:hover img { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img { transition: none; }
+}
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
